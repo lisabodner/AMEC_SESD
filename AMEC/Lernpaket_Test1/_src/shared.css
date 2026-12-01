@@ -1,0 +1,43 @@
+/* ===== shared.css – Farben & SVG-Stile ===== */
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --panel2: #f0efe9; --ink: #1d1d1f; --muted: #66666d; --line: #dcdad2; --grid: #ebe9e2; --plotbg: #ffffff;
+  --accent: #2b62d9; --accent-soft: #e6eefc;
+  --c1: #2b62d9; --c2: #d9472f; --c3: #17905f; --c4: #9a4fd6; --c5: #c98a0b; --c6: #0a97a6; --c7: #d6377f; --ghost: #a3a3a8;
+  --ok: #17905f; --bad: #d9472f; --tip-bg: #fff7e0; --tip-line: #e8c55a; --merk-bg: #eaf5ee; --merk-line: #7cc59b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131315; --panel: #1c1c1f; --panel2: #232327; --ink: #ececef; --muted: #a2a2aa; --line: #34343a; --grid: #26262b; --plotbg: #1c1c1f;
+    --accent: #6d9bff; --accent-soft: #1f2a44;
+    --c1: #6d9bff; --c2: #ff7a62; --c3: #3fd08f; --c4: #c08bff; --c5: #f0b740; --c6: #3fd0de; --c7: #ff6fae; --ghost: #6c6c74;
+    --ok: #3fd08f; --bad: #ff7a62; --tip-bg: #2b2616; --tip-line: #7a6623; --merk-bg: #16281e; --merk-line: #2f6b49;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131315; --panel: #1c1c1f; --panel2: #232327; --ink: #ececef; --muted: #a2a2aa; --line: #34343a; --grid: #26262b; --plotbg: #1c1c1f;
+  --accent: #6d9bff; --accent-soft: #1f2a44;
+  --c1: #6d9bff; --c2: #ff7a62; --c3: #3fd08f; --c4: #c08bff; --c5: #f0b740; --c6: #3fd0de; --c7: #ff6fae; --ghost: #6c6c74;
+  --ok: #3fd08f; --bad: #ff7a62; --tip-bg: #2b2616; --tip-line: #7a6623; --merk-bg: #16281e; --merk-line: #2f6b49;
+}
+svg.plot { width: 100%; height: auto; display: block; background: var(--plotbg); border-radius: 10px; font-family: inherit; }
+svg.plot .gl { stroke: var(--grid); stroke-width: 1; }
+svg.plot .ax, svg.plot .tick { stroke: var(--ink); stroke-width: 1.2; }
+svg.plot .axh { fill: var(--ink); }
+svg.plot .tl { fill: var(--muted); }
+svg.plot .al { fill: var(--ink); font-style: italic; }
+svg.blk { max-width: 100%; height: auto; overflow: visible; }
+svg.blk .bl, svg.blk .bb, svg.blk .bax { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+svg.blk .bb { fill: var(--panel); }
+svg.blk .bax { stroke-width: 0.9; }
+svg.blk .bh { fill: var(--ink); }
+svg.blk .bcurve { stroke: var(--ink); stroke-width: 2; fill: none; }
+svg.blk .bt { fill: var(--ink); font-size: 14px; }
+svg.rk { width: 100%; height: auto; display: block; }
+svg.rk .rl { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+svg.rk .rdash { stroke-dasharray: 6 4; stroke: var(--c2); }
+svg.rk .rh, svg.rk .rdot { fill: var(--ink); }
+svg.rk .rb, svg.rk .rc { stroke: var(--ink); stroke-width: 1.5; fill: var(--panel); }
+svg.rk .rt { fill: var(--ink); font-size: 14px; }
+svg.rk .rsym { font-style: italic; }
+svg.rk .rbname { font-weight: 600; }
+svg.rk .rd { fill: var(--c1); font-size: 12.5px; font-style: italic; }

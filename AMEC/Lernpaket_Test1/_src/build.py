@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Baut die eigenständigen HTML-Dateien des Lernpakets (CSS/JS werden eingebettet)."""
+import pathlib, sys
+SRC = pathlib.Path(__file__).resolve().parent
+OUT = SRC.parent
+css = (SRC / 'shared.css').read_text()
+js = (SRC / 'shared.js').read_text()
+V = SRC / 'vendor'
+KATEX = ('<style>' + (V / 'katex-inline.css').read_text() + '</style>\n<script>' + (V / 'katex.min.js').read_text() + '</script>\n<script>' + (V / 'auto-render.min.js').read_text() + '</script>')
+CDN = '''<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>'''
+
+def inline(s):
+    s = s.replace('/*SHARED_CSS*/', css).replace('/*SHARED_JS*/', js)
+    assert CDN in s, 'KaTeX-CDN-Block fehlt'
+    return s.replace(CDN, KATEX)
+
+def build(src_html, page_js, out_name, out_dir=OUT):
+    s = (SRC / src_html).read_text()
+    s = inline(s)
+    if page_js:
+        s = s.replace('/*PAGE_JS*/', (SRC / page_js).read_text())
+    (out_dir / out_name).write_text(s)
+    print('->', out_dir / out_name)
+
+if __name__ == '__main__':
+    build('lernseite.html', 'lernseite.js', 'AMEC_Lernseite.html')
+    if (SRC / 'loesungen.html').exists():
+        build('loesungen.html', 'loesungen.js', 'AMEC_Musterloesungen_Skript.html')
+    tdir = SRC / 'tests'
+    if tdir.exists():
+        for f in sorted(tdir.glob('*.html')):
+            s = inline(f.read_text())
+            (tdir / 'build').mkdir(exist_ok=True)
+            (tdir / 'build' / f.name).write_text(s)
+            print('->', tdir / 'build' / f.name)

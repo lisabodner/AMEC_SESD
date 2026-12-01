@@ -1,0 +1,129 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>AMEC Probetest 1A</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/*SHARED_CSS*/
+:root, :root[data-theme] { --ink:#000; --muted:#333; --grid:#d6d6d6; --plotbg:#fff; --panel:#fff; --panel2:#f3f3f3; --line:#bbb;
+  --c1:#1f5fd1; --c2:#d0342c; --c3:#14894f; --c4:#8a3fc7; --c5:#c07c00; --c6:#0a8a99; --c7:#c42d75; --accent:#1f5fd1; }
+@page { size: A4; margin: 15mm 18mm 14mm 18mm; }
+* { box-sizing: border-box; }
+html, body { background:#fff; }
+body { margin:0; color:#000; font-family: KaTeX_Main, "Latin Modern Roman", "Times New Roman", serif; font-size: 11.2pt; line-height: 1.36; }
+.name { margin: 2mm 0 9mm; font-size: 11pt; }
+.head { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: 7mm; }
+.head .l { font-variant: small-caps; letter-spacing:.02em; border-bottom: .7pt solid #000; width: 52%; padding-bottom: 1pt; }
+.head .r { font-weight: bold; border-bottom: .7pt solid #000; width: 34%; text-align: right; padding-bottom: 1pt; }
+ol.tasks { padding-left: 1.6em; margin: 0; }
+ol.tasks > li { margin: 0 0 9pt; padding-left: .3em; }
+ol.tasks p { margin: 0 0 3pt; text-align: justify; hyphens: auto; }
+.pts { float: right; margin-left: 1em; }
+ul.b { margin: 2pt 0 2pt 1.2em; padding-left: 1em; }
+ul.b li { margin: 0; }
+ul.dots { list-style: none; margin: 4pt 0 0; padding-left: 1.6em; }
+ul.dots li { position: relative; margin: 1pt 0; }
+ul.dots li::before { position: absolute; left: -1.6em; width: 1.4em; text-align: right; font-weight: bold; }
+ul.dots li.d1::before { content: "•"; } ul.dots li.d2::before { content: "••"; }
+.fig { width: 82%; margin: 4pt auto 4pt; }
+.figs { width: 80%; margin: 4pt auto; }
+.blkc { text-align:center; margin: 2pt 0; }
+.grading { display:flex; justify-content:space-between; align-items:flex-end; margin-top: 10pt; }
+.grading .sum { font-size: 12pt; margin-right: 6mm; }
+.pb { break-before: page; }
+/* Lösungen */
+h1 { font-size: 17pt; margin: 0 0 2mm; } h2 { font-size: 13.5pt; margin: 6mm 0 2mm; border-bottom: .7pt solid #000; }
+h3 { font-size: 11.5pt; margin: 3mm 0 1mm; }
+.sol { margin: 0 0 3mm; } .sol p { margin: 0 0 2pt; }
+.bew { font-size: 9.8pt; color:#333; border-left: 2pt solid #999; padding-left: 6pt; margin: 2pt 0 4pt; }
+.rkw { width: 100%; margin: 2pt 0; }
+svg.rk .rt { font-size: 14px; } svg.rk .rd { fill: var(--c1); font-size: 12.5px; }
+.keep { break-inside: avoid; }
+.katex { font-size: 1.04em; }
+</style></head><body>
+<div class="name">Name: ..................................................</div><div class="head"><span class="l">AMEC-Probetest 1</span><span class="r">5AHWII – A</span></div><ol class="tasks">
+<li><p>Das Wasser eines Aquariums soll für tropische Fische eine Temperatur von 25 °C haben. Ein Temperaturfühler misst laufend die Wassertemperatur, ein Thermostat lässt daraufhin den Heizstab stärker oder schwächer heizen. Die Zimmertemperatur und das kalte Frischwasser beim wöchentlichen Wasserwechsel beeinflussen die Wassertemperatur. <span class="pts">(3 P)</span></p>
+<p>Erstelle ein <b>vollständiges</b> Blockschaltbild der Situation. Achte auf</p><ul class="b"><li>korrekte Symbole,</li><li>dass <b>alle</b> Größen sowohl mit ihrem regelungstechnischen Namen</li>
+<li>als auch ihrer normierten Abkürzung bezeichnet werden,</li><li>sowie, welcher Größe in diesem Anwendungskontext sie entsprechen.</li>
+<li>Argumentiere <b>sorgfältig</b>, warum es sich um (k)eine Regelung handelt.</li></ul></li>
+<li><p>Steht bei einer Lautsprecheranlage das Mikrofon zu nahe am Lautsprecher, entsteht ein lautes Pfeifen. Erkläre an diesem Beispiel den Begriff <i>Rückkopplung</i>. Es muss klar werden, welche Größe wie rückgekoppelt ist.<br>Nenne ein Beispiel für eine andere Rückkopplungsart. <span class="pts">(2 P)</span></p></li>
+<li><p>Zwei PT<sub>1</sub>-Glieder mit \(K_{\mathrm P,1} = 4\), \(T_1 = 2\,\mathrm s\) und \(T_2 = 0{,}5\,\mathrm s\) sollen auf einen Eingangssprung gleicher Größe dieselbe Anfangssteigung besitzen. Wie groß muss \(K_{\mathrm P,2}\) sein? <span class="pts">(1 P)</span></p></li>
+<li><p>Von einem Grundglied wurde folgendes Ein- und Ausgangssignal aufgenommen (\(x_\mathrm e\) punktiert, \(x_\mathrm a\) durchgezogen): <span class="pts">(2 P)</span></p>
+<div class="fig" id="f"></div>
+<ul class="dots"><li class="d1">Zeichne das Blockschaltbild des Grundglieds inklusive Parameter.</li>
+<li class="d1">Wir stellen uns vor, ein Grundglied desselben Typs läge vor, bei dem \(K_\mathrm P\) gleich, \(T\) aber doppelt so groß ist. Zeichne das Ausgangssignal dieses Grundglieds zum selben Eingangssignal ein.</li>
+<li class="d2">Zeichne die Sprungantwort des (ursprünglichen) Grundglieds.</li></ul></li>
+</ol><div class="grading"><span>Sehr gut ab 7,5 P, Gut ab 6,5 P, Befriedigend ab 5,5 P, Genügend ab 4,5 P</span><span class="sum">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/8 P</span></div>
+<script>/*SHARED_JS*/</script>
+<script>
+const $ = s => document.querySelector(s);
+const P0 = { w: 640, h: 250, font: 14, padL: 40 };
+const mk = (id, o) => new Plot($('#' + id), Object.assign({}, P0, o));
+
+const S1A = [[1, 1], [6, 0.5], [11, 2]];
+const S1B = [[1, 1], [5, 0], [7, -2], [9, -1], [11, 1]];
+const S2A = [[1, 2], [4, -1], [7, 0], [9, 1]];
+function fig1A(id, sol) {
+  const P = mk(id, { xmin: 0, xmax: 18.5, ymin: 0, ymax: 5, xstep: 1, ystep: 0.5, xlabelEvery: 2, ylabelEvery: 2, ylabel: 'x_e, x_a' });
+  const xe = segFn(S1A, 0);
+  P.step(S1A, { color: '#000', width: 1.6, dash: '1.5 3' });
+  P.path(simElement('PT1', { K: 2, T: 1 }, xe, 0, 18.5, 3000), { color: '#000', width: 2.2 });
+  if (sol) {
+    P.path(simElement('PT1', { K: 2, T: 2 }, xe, 0, 18.5, 3000), { color: 'var(--c2)', width: 2.2 });
+    P.line(1, 0, 2, 2, { color: 'var(--c5)', width: 1.3 }); P.text(2, 2, 'Tangente → T = 1 s', { dx: 4, dy: -6, color: 'var(--c5)', size: 12 });
+  }
+  return P;
+}
+function fig1B(id, sol) {
+  const P = mk(id, { xmin: 0, xmax: 14.5, ymin: -4, ymax: 4, xstep: 1, ystep: 1, ylabelEvery: 2, ylabel: 'x_a' });
+  const xe = segFn(S1B, 0);
+  P.path(simElement('I', { K: 0.5, x0: 0 }, xe, 0, 14.5, 3000), { color: '#000', width: 2.2 });
+  if (sol) {
+    P.step(S1B, { color: 'var(--c1)', width: 2.2 });
+    P.path(simElement('I', { K: 1, x0: 0 }, xe, 0, 14.5, 3000), { color: 'var(--c2)', width: 2.2 });
+    P.path(simElement('PT1', { K: 1, T: 0.5 }, xe, 0, 14.5, 3000), { color: 'var(--c3)', width: 2.2, dash: '6 3' });
+  }
+  return P;
+}
+function fig2A(id, sol) {
+  const P = mk(id, { xmin: 0, xmax: 18.5, ymin: -2, ymax: 5, xstep: 1, ystep: 1, xlabelEvery: 2, ylabel: 'x_e, x_a' });
+  P.step(S2A, { color: '#000', width: 1.6, dash: '1.5 3' });
+  P.step(S2A.map(([t, v]) => [t + 3, v]), { color: '#000', width: 2.2 });
+  if (sol) {
+    P.step(S2A.map(([t, v]) => [t, v * 0.5]), { color: 'var(--c2)', width: 2.2 });
+    P.path(simElement('I', { K: 0.5, x0: 0 }, segFn(S2A, 0), 0, 18.5, 3000), { color: 'var(--c3)', width: 2.2 });
+  }
+  return P;
+}
+function fig2Bzp(id, sol) {
+  const P = mk(id, { xmin: 0, xmax: 60, ymin: 0, ymax: 262, h: 290, ylabel: 'T in °C', xlabel: 't', xticks: false, yticks: false, grid: false, padL: 64 });
+  P.hline(240, { color: '#000', width: 1, dash: '1.5 3' }); P.hline(160, { color: '#000', width: 1.3 });
+  P.hline(180, { color: '#000', width: 1, dash: '6 4' }); P.hline(140, { color: '#000', width: 1, dash: '6 4' });
+  [[240, '240'], [180, 'w + Δ'], [160, 'w = 160'], [140, 'w − Δ']].forEach(([y, l]) => P.text(0, y, l, { anchor: 'end', dx: -6, dy: 4, size: 12.5 }));
+  if (sol) {
+    const r = simZweipunkt({ ks: 240, T: 15, w: 160, dl: 20, tmax: 60, N: 6000 });
+    P.path(r.pts, { color: 'var(--c2)', width: 2.4 });
+    P.path(r.ypts.map(([t, y]) => [t, 8 + y * 34]), { color: 'var(--c5)', width: 1.8 });
+    P.text(59, 42, 'Heizleistung ein/aus', { anchor: 'end', dy: -4, color: 'var(--c5)', size: 12 });
+    P.text(59, 240, 'Asymptote beim Aufheizen', { anchor: 'end', dy: -5, color: '#333', size: 11.5 });
+  }
+  return P;
+}
+const U2B = pt2unit(2, 1.5);
+function fig2Bpt2(id, sol) {
+  const P = mk(id, { xmin: -0.5, xmax: 20.5, ymin: 0, ymax: sol ? 4.5 : 4, xstep: 1, ystep: 0.5, xlabelEvery: 2, ylabelEvery: 2, ylabel: 'x_a' });
+  P.fn(t => 3 * U2B.h(t), { color: '#000', width: 2.2, n: 1000 });
+  if (sol) {
+    const W = wendetangente(U2B);
+    P.hline(3, { color: 'var(--c2)', width: 1, dash: '6 4' });
+    P.line(W.Tu - 0.05 * W.Tg, -0.15, W.Tu + 1.1 * W.Tg, 3.3, { color: 'var(--c5)', width: 1.5 });
+    P.dot(W.tw, 3 * W.hw, { color: 'var(--c5)', r: 3.5 });
+    P.vline(W.Tu + W.Tg, { color: 'var(--c5)', width: 1, dash: '3 3', from: 0, to: 3 });
+    P.arrow(0, 3.6, W.Tu, 3.6, { both: true, color: 'var(--c5)', head: 5 }); P.text(W.Tu / 2, 3.6, 'T_u', { anchor: 'middle', dy: -5, color: 'var(--c5)', size: 12 });
+    P.arrow(W.Tu, 3.6, W.Tu + W.Tg, 3.6, { both: true, color: 'var(--c5)', head: 5 }); P.text(W.Tu + W.Tg / 2, 3.6, 'T_g', { anchor: 'middle', dy: -5, color: 'var(--c5)', size: 12 });
+    P.fn(t => 3 * pt2unit(2, 0.3).h(t), { color: 'var(--c1)', width: 2, n: 1000, dash: '6 3' });
+  }
+  return P;
+}
+fig1A('f', false);
+texRender();
+</script></body></html>

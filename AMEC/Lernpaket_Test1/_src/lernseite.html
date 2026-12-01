@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMEC Lernseite Regelungstechnik</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/*SHARED_CSS*/
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; align-items: center; gap: 14px; }
+.top h1 { font-size: 17px; margin: 0; font-weight: 650; white-space: nowrap; }
+.top .sub { color: var(--muted); font-size: 13px; }
+.top .sp { flex: 1; }
+.top select { display: none; font: inherit; font-size: 14px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); max-width: 55vw; }
+.layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); max-width: 1340px; margin: 0 auto; }
+nav.side { position: sticky; top: 53px; align-self: start; height: calc(100vh - 53px); overflow: auto; padding: 16px 8px 40px 16px; font-size: 14px; }
+nav.side a { display: block; padding: 4px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; }
+nav.side a:hover { background: var(--panel2); }
+nav.side a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav.side .grp { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 14px 10px 3px; }
+main { padding: 20px 24px 90px; min-width: 0; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; margin: 0 0 22px; scroll-margin-top: 66px; }
+section h2 { margin: 0 0 2px; font-size: 22px; letter-spacing: -.01em; }
+section h3 { font-size: 16.5px; margin: 20px 0 6px; }
+.kicker { color: var(--muted); font-size: 13.5px; margin-bottom: 10px; }
+.lab { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 20px; margin: 14px 0 6px; align-items: start; }
+.controls { display: flex; flex-direction: column; gap: 9px; }
+.sl { display: block; }
+.sl-top { display: flex; justify-content: space-between; font-size: 14px; }
+.sl output { font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 2px 0 0; }
+.tg { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
+.tg input { accent-color: var(--accent); }
+.btns { display: flex; gap: 7px; flex-wrap: wrap; }
+button { font: inherit; font-size: 13.5px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+select, input[type=number], input[type=text] { font: inherit; font-size: 14px; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+input[type=number] { width: 72px; }
+.info { background: var(--panel2); border-radius: 10px; padding: 8px 14px; font-size: 14px; margin-top: 10px; }
+.info .row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--line); padding: 3px 0; }
+.info .row:last-child { border: 0; }
+.info .row b { font-variant-numeric: tabular-nums; text-align: right; }
+.merk, .tip, .warn { border-left: 4px solid var(--merk-line); background: var(--merk-bg); padding: 9px 14px; border-radius: 8px; margin: 12px 0; font-size: 14.5px; }
+.merk::before { content: "Merke  "; font-weight: 700; color: var(--ok); }
+.tip { border-color: var(--tip-line); background: var(--tip-bg); }
+.tip::before { content: "Test-Tipp  "; font-weight: 700; color: var(--c5); }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 650; background: var(--accent-soft); color: var(--accent); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+ul.eff { margin: 6px 0; padding-left: 20px; } ul.eff li { margin: 3px 0; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+table.t th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.ok { color: var(--ok); font-weight: 650; } .bad { color: var(--bad); font-weight: 650; }
+.scen { background: var(--panel2); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 14.5px; }
+.quizcard { background: var(--panel2); border-radius: 12px; padding: 14px 16px; margin: 10px 0; }
+.quizcard .q { font-size: 15.5px; margin-bottom: 10px; }
+.fb { margin-top: 10px; font-size: 14.5px; }
+.segrow { display: flex; gap: 6px; align-items: center; font-size: 13.5px; margin: 3px 0; }
+.elrow { display: grid; grid-template-columns: 22px 64px 1fr; gap: 6px; align-items: center; font-size: 13.5px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.elrow .ps { display: flex; gap: 6px; flex-wrap: wrap; }
+.elrow .ps label { display: flex; gap: 3px; align-items: center; }
+.elrow input[type=number] { width: 58px; }
+.blkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.blkcard { background: var(--panel2); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.blkcard .h { font-weight: 650; margin-bottom: 4px; }
+.small { font-size: 13px; color: var(--muted); }
+.hidden { display: none !important; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: 1fr; } nav.side { display: none; } .top select { display: block; }
+  .lab, .cols2 { grid-template-columns: 1fr; } main { padding: 12px 16px 60px; } section { padding: 16px; } .top .sub { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>AMEC · Regelungstechnik</h1><span class="sub">Lernseite zum 1. Test – Skript S. 1–33 (bis vor Drei-Punkt-Regler)</span>
+  <span class="sp"></span>
+  <select id="jump" aria-label="Kapitel wählen"></select>
+  <button id="theme" title="Hell/Dunkel">◐</button>
+</header>
+<div class="layout">
+<nav class="side" id="nav"></nav>
+<main>
+
+<!-- ============ 1 Regelkreis ============ -->
+<section id="regelkreis" data-grp="Grundbegriffe">
+  <h2>Steuerung &amp; Regelung</h2>
+  <div class="kicker">Skript Kap. 1 · Begriffe nach DIN IEC 60050-351</div>
+  <div class="btns"><button class="primary" id="rkModeR">Regelung (geschlossener Wirkungsablauf)</button><button id="rkModeS">Steuerung (offene Steuerkette)</button></div>
+  <div id="rkDiag" style="margin:12px 0"></div>
+  <div class="cols2">
+    <div>
+      <h3>Die Größen (Pfeile = messbare Größen mit Einheit)</h3>
+      <ul class="eff">
+        <li><b>Führungsgröße \(w\)</b> – Sollwert (z. B. 21 °C).</li>
+        <li><b>Regelgröße \(x\)</b> – Istwert, soll geregelt werden; wird <i>gemessen</i>.</li>
+        <li><b>Regeldifferenz \(e = w - x\)</b> – Vergleich im Summenpunkt (−).</li>
+        <li><b>Stellgröße \(y\)</b> – womit der Regler eingreift (Ventilstellung, Heizleistung …).</li>
+        <li><b>Störgröße \(z\)</b> – ungewollte Einflüsse von außen auf die Strecke.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Die Glieder (Kästchen = „anfassbare“ Dinge)</h3>
+      <ul class="eff">
+        <li><b>Regler</b> – vergleicht \(w\) mit \(x\), bestimmt \(y\).</li>
+        <li><b>Stellglied</b> – setzt \(y\) um (Ventil, Heizstab, Kühlgerät, Muskel …).</li>
+        <li><b>Regelstrecke</b> – enthält die Regelgröße; vorgegeben, nur über \(y\) beeinflussbar.</li>
+        <li><b>Messglied</b> (Messfühler, Sensor) – erfasst \(x\) und führt es zurück.</li>
+        <li>Regler + Stellglied = <b>Regeleinrichtung</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="merk">Regelung = <b>Messen</b> der Regelgröße → <b>Vergleichen</b> mit dem Sollwert → <b>Anpassen</b> der Stellgröße. Kennzeichen: <b>geschlossener Wirkungsablauf</b> – die Regelgröße beeinflusst sich über den Regelkreis fortlaufend selbst (negative Rückkopplung). Bei einer Steuerung fehlt die Rückführung; sie reagiert nicht auf Störungen. Auch eine <i>Störgrößenaufschaltung</i> (Störung wird gemessen, nicht \(x\)) macht aus einer Steuerung noch keine Regelung.</div>
+  <div class="tip">In beiden Tests vom letzten Jahr war Aufgabe 1 (3 P) genau so ein Blockschaltbild. Bewertet wird: korrekte Symbole (Summenpunkt ○ mit „−“, Verzweigung ●, Pfeile), <b>alle</b> Größen mit Namen <b>und</b> Abkürzung <b>und</b> Bedeutung im Kontext, plus eine sorgfältige Begründung, warum (k)eine Regelung vorliegt. Mit dem Trainer unten kannst du das üben.</div>
+
+  <h3>Regelkreis-Trainer</h3>
+  <div class="btns" style="align-items:center"><select id="scSel"></select><button id="scRand">Zufälliges Beispiel</button></div>
+  <div class="scen" id="scText"></div>
+  <table class="t" id="scTable"></table>
+  <div style="margin:10px 0" class="btns" id="scRegWrap"></div>
+  <div class="btns"><button class="primary" id="scCheck">Prüfen</button><button id="scSolve">Lösung + Blockschaltbild zeigen</button></div>
+  <div class="fb" id="scFb"></div>
+  <div id="scSol"></div>
+</section>
+
+<!-- ============ 2 Rückkopplung ============ -->
+<section id="rueck" data-grp="Grundbegriffe">
+  <h2>Rückkopplung</h2>
+  <div class="kicker">Skript S. 5–8 · Beispiele 2–8</div>
+  <div class="cols2">
+    <div class="merk" style="margin:0"><b>Negative Rückkopplung (Gegenkopplung):</b> Die Ausgangsgröße wird so zurückgeführt, dass sie Änderungen <b>reduziert</b> – sie bremst ihr eigenes Anwachsen → stabilisiert (jede Regelung!).</div>
+    <div class="merk" style="margin:0;border-color:var(--c2)"><b>Positive Rückkopplung (Mitkopplung):</b> Die Ausgangsgröße wirkt <b>verstärkend</b> auf sich selbst → schaukelt sich auf (Zinseszins, Lawine, Börsenkollaps).</div>
+  </div>
+  <p>Eine Rückkopplung liegt <b>nur</b> vor, wenn eine Größe (über eine Wirkungskette) <b>auf sich selbst</b> zurückwirkt. Eine bloße Kette „A → B → C“ ist keine Rückkopplung.</p>
+  <h3>Mini-Modell: \(\dot x = k\cdot x\)</h3>
+  <div class="lab">
+    <div class="controls" id="rkSimC"></div>
+    <div><div id="rkSimP"></div><div class="info" id="rkSimI"></div></div>
+  </div>
+  <h3>Quiz: positiv, negativ oder gar keine Rückkopplung?</h3>
+  <div class="quizcard" id="rqCard"></div>
+  <div class="small" id="rqScore"></div>
+  <div class="tip">Test B 2025 (Auto auf der Autobahn): „Je größer \(v\), desto größer der Luftwiderstand, desto größer der Treibstoffverbrauch“ ist nur eine <b>Wirkungskette</b>. Der Verbrauch wirkt nicht auf \(v\) zurück → <b>keine</b> Rückkopplung. Begründe immer mit „Welche Größe wirkt auf <i>sich selbst</i> zurück?“.</div>
+</section>
+
+<!-- ============ 3 Regelgüte ============ -->
+<section id="guete" data-grp="Grundbegriffe">
+  <h2>„Gute“ und „schlechte“ Regelungen</h2>
+  <div class="kicker">Skript Abb. 1 · Aufgabe 2 · Führungssprung</div>
+  <div class="lab">
+    <div class="controls" id="gC"></div>
+    <div><div id="gP"></div><div class="info" id="gI"></div></div>
+  </div>
+  <ul class="eff">
+    <li><b>Schwingend (schwache Dämpfung):</b> schnell beim Sollwert, reagiert sensibel – aber schießt immer wieder übers Ziel hinaus (bei manchen Prozessen gefährlich).</li>
+    <li><b>Träge (starke Dämpfung):</b> kein Überschwingen, aber braucht sehr lange.</li>
+    <li><b>Gut:</b> ein Kompromiss – schnell und höchstens wenig Überschwingen.</li>
+  </ul>
+</section>
+
+<!-- ============ 4 P ============ -->
+<section id="p" data-grp="Grundglieder">
+  <h2>P-Glied (Proportionalglied)</h2>
+  <div class="kicker">Skript 2.1 · \(x_a = K_P \cdot x_e\) · \([K_P] = \frac{[x_a]}{[x_e]}\)</div>
+  <div class="lab">
+    <div class="controls" id="pC"></div>
+    <div><div id="pP"></div><div class="info" id="pI"></div></div>
+  </div>
+  <div class="cols2">
+    <ul class="eff"><li>Reagiert <b>ohne Verzögerung</b>: der Ausgang springt mit dem Eingang.</li><li>\(K_P\) größer → Sprung höher. \(K_P<1\) „schwächt ab“, \(K_P>1\) „verstärkt“.</li><li>Sprungantwort: \(h(t) = K_P\) für \(t\ge 0\).</li></ul>
+    <ul class="eff"><li>Beispiele: Treibstoffzufuhr ↔ Gaspedalstellung; Tachogenerator \(n \to U\), \([K_P] = \mathrm{V\cdot s}\).</li><li>Fahrtgeschwindigkeit ↔ Gaspedal ist <b>nicht</b> proportional, sondern integral (\(v = \int a\,dt\)).</li></ul>
+  </div>
+</section>
+
+<!-- ============ 5 I ============ -->
+<section id="i" data-grp="Grundglieder">
+  <h2>I-Glied (Integralglied)</h2>
+  <div class="kicker">Skript 2.2 · \(\dot x_a = K_I \cdot x_e\) · \(x_a = \int_0^t K_I x_e\,d\tilde t\) · \([K_I] = \frac{[x_a]}{[x_e]\cdot \mathrm{s}}\) · \(T_I = 1/K_I\)</div>
+  <div class="lab">
+    <div class="controls" id="iC"></div>
+    <div><div id="iP"></div><div class="info" id="iI"></div></div>
+  </div>
+  <ul class="eff">
+    <li>Der Eingang bestimmt die <b>Steigung</b> des Ausgangs: Steigung \(= K_I\cdot x_e\). Ist \(x_e = 0\), bleibt \(x_a\) einfach stehen (es „merkt sich“ den Wert).</li>
+    <li>\(T_I = 1/K_I\) ist die Zeit, nach der die Sprungantwort um 1 gestiegen ist (Steigungsdreieck).</li>
+    <li>Beispiele: Tacho → Kilometerstand; Wasserzufluss → Füllhöhe (\(K_I = 1/A\)); gut gedämmter Raum mit Heizstab; Kraft → Geschwindigkeit (\(K_I = 1/m\)).</li>
+  </ul>
+  <div class="tip">Hat das I-Glied einen Vorzustand (z. B. \(x_a(0)=2\)), startet die Gerade dort. Ein negativer Eingang lässt den Ausgang <b>fallen</b> (Aufgabe 33).</div>
+</section>
+
+<!-- ============ 6 I mit Verlust ============ -->
+<section id="verlust" data-grp="Grundglieder">
+  <h2>I-Glied mit Verlust → PT1</h2>
+  <div class="kicker">Aufgabe 13/14 · Behälter mit Loch: Abfluss proportional zur Füllhöhe</div>
+  <div id="verlustBlk" style="max-width:640px;margin:6px 0"></div>
+  <div class="lab">
+    <div class="controls" id="vC"></div>
+    <div><div id="vP"></div><div class="info" id="vI"></div></div>
+  </div>
+  <p>Aus \(\dot x_a = K_I\,(x_e - K_L\,x_a)\) folgt durch Umformen \(\frac{1}{K_I K_L}\,\dot x_a + x_a = \frac{1}{K_L}\,x_e\) – das ist genau die DGL eines <b>PT1-Glieds</b> mit \(T = \frac{1}{K_I K_L} = \frac{A}{K_L}\) und \(K_P = \frac{1}{K_L}\). Sobald \(K_L\cdot x_a = x_e\) (Abfluss = Zufluss), steigt der Wasserstand nicht mehr.</p>
+</section>
+
+<!-- ============ 7 PT1 ============ -->
+<section id="pt1" data-grp="Grundglieder">
+  <h2>PT1-Glied (Verzögerungsglied 1. Ordnung)</h2>
+  <div class="kicker">Skript 2.3 · \(T\cdot \dot x_a + x_a = K_P\cdot x_e\) · \([T] = \mathrm{s}\), \([K_P] = \frac{[x_a]}{[x_e]}\)</div>
+  <div class="lab">
+    <div class="controls" id="t1C"></div>
+    <div><div id="t1P"></div><div class="info" id="t1I"></div></div>
+  </div>
+  <div class="cols2">
+    <div>
+      <h3>Sprungantwort</h3>
+      $$h(t) = K_P\left(1 - e^{-t/T}\right)$$
+      mit Anfangswert \(x_a(0)\) allgemein: \(x_a(t) = K_P\hat x_e + \bigl(x_a(0) - K_P\hat x_e\bigr)\,e^{-t/T}\)
+      <ul class="eff">
+        <li>Endwert (Asymptote): \(K_P\cdot\hat x_e\)</li>
+        <li>Anfangssteigung: \(\dfrac{K_P\cdot \hat x_e - x_a(0)}{T}\) (bei Start in 0: \(K_P\hat x_e/T\))</li>
+        <li>Nach \(t=T\): \(1-e^{-1}\approx 63\,\%\ (\approx \tfrac23)\) des Sprungs erreicht; nach \(5T\) ≈ 99 %.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Die zwei Bedeutungen von \(T\) (Aufgabe 19)</h3>
+      <ol class="eff">
+        <li>\(T\) ist die Zeit, nach der die <b>Tangente in \(t=0\)</b> die Asymptote schneidet.</li>
+        <li>\(T\) ist die Zeit, nach der ca. <b>2/3 (63 %)</b> des Endwerts erreicht sind.</li>
+      </ol>
+      <h3>Was bewirken die Parameter?</h3>
+      <ul class="eff">
+        <li>\(K_P\) ↑ → Endwert höher, Anfangssteigung größer, <i>Zeitverhalten gleich</i>.</li>
+        <li>\(T\) ↑ → langsamer, Anfangssteigung kleiner, <i>Endwert gleich</i>.</li>
+        <li>Physikalisch (Aufgabe 20, Körper über Umgebungstemperatur): \(K_P\) ~ Isolierung (gute Isolierung → großes \(K_P\)), \(T\) ~ Wärmekapazität (Masse, Volumen, Material).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip">„Gleiche Anfangssteigung“ (Aufgabe 28, Test B Aufgabe 2): \(\dfrac{K_{P,1}}{T_1} = \dfrac{K_{P,2}}{T_2}\). Beispiel Test B: \(K_{P,1}=7,\ T_1 = 4\,\mathrm{s},\ K_{P,2}=0{,}35 \Rightarrow T_2 = \frac{0{,}35\cdot 4}{7} = 0{,}2\,\mathrm{s}\). Probiere es mit „Kurve merken“ aus!</div>
+</section>
+
+<!-- ============ 8 PT2 ============ -->
+<section id="pt2" data-grp="Grundglieder">
+  <h2>PT2-Glied (Verzögerungsglied 2. Ordnung)</h2>
+  <div class="kicker">Skript 2.4 · \(T^2\,\ddot x_a + 2dT\,\dot x_a + x_a = K_P\,x_e\) · \([T]=\mathrm{s}\), \(d\) dimensionslos (Dämpfung)</div>
+  <div class="lab">
+    <div class="controls" id="t2C"></div>
+    <div><div id="t2P"></div><div class="info" id="t2I"></div></div>
+  </div>
+  <div class="cols2">
+    <ul class="eff">
+      <li><b>\(d &lt; 1\): Schwingfall</b> – überschwingt, schwingt um den Endwert ein. Je kleiner \(d\), desto stärker.</li>
+      <li><b>\(d = 1\): aperiodischer Grenzfall</b> – schnellstmöglich ohne Überschwingen.</li>
+      <li><b>\(d &gt; 1\): Kriechfall</b> – kein Überschwingen, sieht aus wie ein „noch mehr verzögertes“ PT1.</li>
+      <li>Anfangssteigung immer <b>0</b> (alle Anfangswerte null) – Unterschied zum PT1!</li>
+      <li>Endwert \(K_P\hat x_e\) (aus der DGL: Ableitungen → 0).</li>
+    </ul>
+    <ul class="eff">
+      <li>\(T\) ↑ → alles langsamer (Zeitachse wird gestreckt).</li>
+      <li>\(K_P\) ↑ → alles höher (gestreckt in y-Richtung).</li>
+      <li>Kriechfall = zwei PT1 in Reihe mit \(T^2 = T_1 T_2\) und \(2dT = T_1 + T_2\).</li>
+      <li>Wendetangentenverfahren (Kriechfall): Verzugszeit \(T_u\), Ausgleichszeit \(T_g\); Regelbarkeit umso besser, je kleiner \(T_u/T_g\).</li>
+      <li>Beispiel: Stoßdämpfer (Schlagloch, Einsteigen = Gewicht kommt dazu).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 9 Tt ============ -->
+<section id="tt" data-grp="Grundglieder">
+  <h2>Totzeitglied (Tt-Glied)</h2>
+  <div class="kicker">Skript 2.5 · \(x_a(t) = x_e(t - T_t)\) · \([T_t] = \mathrm{s}\)</div>
+  <div class="lab">
+    <div class="controls" id="ttC"></div>
+    <div><div id="ttP"></div><div class="info" id="ttI"></div></div>
+  </div>
+  <ul class="eff">
+    <li>Gibt das Eingangssignal <b>unverändert</b>, nur um \(T_t\) später weiter – egal welche Form.</li>
+    <li>Förderband: \(T_t = L / v\) (Aufgabe 32: \(2\,\mathrm m / 10\,\mathrm{\tfrac ms} = 0{,}2\,\mathrm s\)); \([x_e]=[x_a]\) z. B. kg/s.</li>
+    <li>Dusche: \(T_t\) = Zeit, die das Wasser von der Mischbatterie bis zum Kopf braucht.</li>
+  </ul>
+</section>
+
+<!-- ============ 10 D ============ -->
+<section id="d" data-grp="Grundglieder">
+  <h2>D-Glied und DT1-Glied</h2>
+  <div class="kicker">Skript 2.9 · \(x_a = K_D\cdot \dot x_e\) · \([K_D] = \frac{[x_a]\cdot \mathrm s}{[x_e]}\) · DT1 = D in Reihe mit PT1</div>
+  <div class="lab">
+    <div class="controls" id="dC"></div>
+    <div><div id="dP"></div><div class="info" id="dI"></div></div>
+  </div>
+  <ul class="eff">
+    <li>Ideales D-Glied: Sprungantwort ist ein unendlich hoher, unendlich kurzer Ausschlag bei \(t=0\) (Dirac-Impuls), sonst 0.</li>
+    <li>DT1: \(h(t) = \frac{K_D}{T}\,e^{-t/T}\) – der Ausschlag wird „verschmiert“, die Fläche bleibt \(\int_0^\infty h\,dt = K_D\).</li>
+    <li>Rampe als Eingang → D-Glied liefert eine Konstante (Ableitung). Kommt in Strecken praktisch nicht vor, aber in Reglern.</li>
+  </ul>
+</section>
+
+<!-- ============ 11 Parallel ============ -->
+<section id="parallel" data-grp="Verknüpfungen">
+  <h2>Parallelschaltung</h2>
+  <div class="kicker">Skript 2.7 · Aufgabe 37 · \(x_a = x_{a,1} + x_{a,2}\)</div>
+  <div class="lab">
+    <div class="controls" id="parC"></div>
+    <div><div id="parP"></div><div class="info" id="parI"></div></div>
+  </div>
+  <div class="merk">Die Sprungantwort einer Parallelschaltung ist die <b>Summe</b> der einzelnen Sprungantworten – einfach punktweise addieren.</div>
+</section>
+
+<!-- ============ 12 Reihe ============ -->
+<section id="reihe" data-grp="Verknüpfungen">
+  <h2>Reihenschaltung, PTn &amp; Wendetangente</h2>
+  <div class="kicker">Skript 2.8 · Beispiele 16–19 · Aufgabe 38/39 · Becken-Kaskade, Herdplatte, Kondensatoren</div>
+  <div class="lab">
+    <div class="controls" id="reC"></div>
+    <div><div id="reP"></div><div class="info" id="reI"></div></div>
+  </div>
+  <ul class="eff">
+    <li>Becken mit Zu- und Überlauf ist ein PT1 mit \(K_P = 1\) und \(T = m/z\) (Masse durch Massenstrom). Das zweite Becken bekommt als Eingang den Ausgang des ersten → Reihenschaltung → PT2-ähnlich; Start mit Steigung 0.</li>
+    <li>Anders als bei der Parallelschaltung kann man die Reihen-Sprungantwort <b>nicht</b> einfach aus den Einzel-Sprungantworten zusammensetzen.</li>
+    <li>Herdplatte (Beispiel 18): Strom abschalten mitten im Aufheizen → Wassertemperatur steigt <b>noch eine Weile weiter</b>, weil die vorgeschalteten Schichten noch heißer sind (probiere „Strom aus bei“).</li>
+    <li>Regelbarkeit: schwieriger, je <b>größer</b> \(T_u\) (Strecke braucht lange, um überhaupt zu reagieren) und je <b>kleiner</b> \(T_g\) (Strecke reagiert danach sehr plötzlich). \(T_u/T_g\) klein = gut regelbar.</li>
+  </ul>
+</section>
+
+<!-- ============ 13 Labor ============ -->
+<section id="labor" data-grp="Training">
+  <h2>Signal-Labor: beliebiges Eingangssignal</h2>
+  <div class="kicker">Aufgabe 30/31 · so wie im Unterricht: stückweise konstantes \(x_e\) durch mehrere Grundglieder schicken</div>
+  <div class="lab" style="grid-template-columns: 330px minmax(0,1fr)">
+    <div class="controls">
+      <div class="btns" style="align-items:center"><span>Vorlage:</span><select id="labPreset"></select></div>
+      <div><b style="font-size:14px">Eingangssignal \(x_e\)</b> <span class="small">(ab Zeitpunkt → Wert)</span></div>
+      <div class="segrow">Wert vor Beginn: <input type="number" id="labBefore" step="0.5" value="0"></div>
+      <div id="labSegs"></div>
+      <div class="btns"><button id="labAdd">+ Abschnitt</button><button id="labRnd">Zufall</button></div>
+      <div class="segrow">Zeitachse von <input type="number" id="labT0" value="-1" step="1"> bis <input type="number" id="labT1" value="12" step="1"> s</div>
+      <div><b style="font-size:14px">Grundglieder</b></div>
+      <div id="labEls"></div>
+    </div>
+    <div><div id="labP"></div><div id="labL" style="font-size:13.5px;margin-top:8px;line-height:1.9"></div><div class="info" id="labI"></div></div>
+  </div>
+</section>
+
+<!-- ============ 14 Detektiv ============ -->
+<section id="detektiv" data-grp="Training">
+  <h2>Grundglied-Detektiv</h2>
+  <div class="kicker">Testaufgabe 4 üben: Typ und Parameter aus Ein- und Ausgangssignal ablesen – oder das Eingangssignal rekonstruieren</div>
+  <div class="btns" style="align-items:center">
+    <select id="detMode"><option value="find">Typ &amp; Parameter bestimmen</option><option value="input">Eingangssignal rekonstruieren</option></select>
+    <button class="primary" id="detNew">Neue Aufgabe</button>
+  </div>
+  <div id="detTask" class="scen"></div>
+  <div id="detP"></div>
+  <div id="detForm" style="margin-top:10px"></div>
+  <div class="fb" id="detFb"></div>
+</section>
+
+<!-- ============ 15 Physik ============ -->
+<section id="physik" data-grp="Training">
+  <h2>Physik als Blockschaltbild</h2>
+  <div class="kicker">Aufgabe 13, 27, 34–36 · Test A 2025 Aufgabe 3 (Fußball)</div>
+  <div class="btns" style="align-items:center;gap:14px">
+    <label>Masse \(m\) = <input type="number" id="phM" value="0.43" step="0.01"> kg</label>
+    <label>Trägheitsmoment \(J\) = <input type="number" id="phJ" value="0.0035" step="0.0005"> kg m²</label>
+    <label>Behälter-Ø \(D\) = <input type="number" id="phD" value="0.5" step="0.05"> m</label>
+    <label>Generator: <input type="number" id="phU" value="150" step="10"> V bei <input type="number" id="phN" value="1500" step="100"> 1/s</label>
+  </div>
+  <div class="blkgrid" id="phOut" style="margin-top:14px"></div>
+  <div class="merk">Newton: \(F = m\cdot a\) → \(a = \frac1m F\) (P-Glied) und \(v = \int a\,dt = \frac1m\int F\,dt\) (I-Glied). Drehung: \(M = J\cdot\alpha\) → \(\alpha = \frac1J M\) (P-Glied), \(\omega = \frac1J\int M\,dt\) (I-Glied). Drehzahl \(n = \frac{\omega}{2\pi}\) → \(K_I = \frac{1}{2\pi J}\).</div>
+</section>
+
+<!-- ============ 16 Zweipunkt ============ -->
+<section id="zweipunkt" data-grp="Regler">
+  <h2>Zwei-Punkt-Regler</h2>
+  <div class="kicker">Skript 3.1.1 · Aufgabe 42–45 · Bügeleisen mit Bimetall</div>
+  <div class="lab">
+    <div class="controls" id="zpC"></div>
+    <div><div id="zpP"></div><div id="zpY" style="margin-top:6px"></div><div class="info" id="zpI"></div></div>
+  </div>
+  <div class="cols2">
+    <div>
+      <h3>Kennlinie (Aufgabe 44)</h3>
+      <div id="zpK"></div>
+      <p class="small">Keine Funktion: Bei derselben Temperatur (zwischen \(w-\Delta\) und \(w+\Delta\)) kann die Heizung je nach Vorgeschichte <b>ein oder aus</b> sein. Hysteresebreite \(2\Delta\).</p>
+    </div>
+    <ul class="eff">
+      <li>Nur zwei Zustände (Ein/Aus) → Temperatur pendelt zwischen \(w-\Delta\) und \(w+\Delta\); dauerhaft auf dem Sollwert halten geht nicht.</li>
+      <li>Der Verlauf besteht aus „copy-paste“-Stücken von Exponentialbögen: Aufheizen mit Asymptote \(K_S\) (Temperatur bei Dauerheizen), Abkühlen mit Asymptote 0 (Umgebung).</li>
+      <li>\(w\) nahe an \(K_S\) → lange Aufheiz-, kurze Abkühlphasen; \(w\) niedrig → umgekehrt (Aufgabe 43).</li>
+      <li>Hysterese \(\Delta\) schützt die Bauteile vor ständigem Schalten; kleineres \(\Delta\) → kleinere Schwankung, aber öfter schalten.</li>
+      <li>PT2-Strecke (Aufgabe 45): die Temperatur schießt über \(w+\Delta\) hinaus bzw. unter \(w-\Delta\), weil sie ihre Steigung nicht sofort ändern kann.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 17 Spickzettel ============ -->
+<section id="spick" data-grp="Überblick">
+  <h2>Spickzettel: alle Grundglieder</h2>
+  <div class="kicker">Zum Wiederholen kurz vor dem Test</div>
+  <div style="overflow-x:auto"><table class="t" id="spickT"></table></div>
+</section>
+
+</main>
+</div>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+/*PAGE_JS*/
+</script>
+</body>
+</html>
