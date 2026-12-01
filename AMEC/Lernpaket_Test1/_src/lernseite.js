@@ -476,8 +476,8 @@ const pdesc = p => ({ P: `K_P=${fmt(p.K)}`, I: `K_I=${fmt(p.K)}`, PT1: `K_P=${fm
   const PRE = {
     a30: { name: 'Skript Aufgabe 30', before: 0, segs: [[5, 2], [10, 0], [15, -1], [20, 0], [30, 1], [35, 0]], t0: -2, t1: 48, on: { Tt: { Tt: 10 } } },
     a31: { name: 'Skript Aufgabe 31 (Unterricht)', before: 0, segs: [[1, 2], [4, -1], [6, 0], [7, 1], [9, -0.5], [10, 0]], t0: -0.5, t1: 12, on: { P: { K: 0.5 }, I: { K: 1 / 3 }, Tt: { Tt: 0.5 }, PT1: { K: 0.5, T: 0.5 }, PT2a: { K: 1, T: 0.5, d: 2 }, PT2b: { K: 1, T: 0.5, d: 0.3 } } },
-    tA: { name: 'Test A 2025, Aufgabe 4 (PT1)', before: 0, segs: [[2, 2], [7.5, 1], [13.5, 3]], t0: -0.5, t1: 21, on: { PT1: { K: 1.5, T: 0.5 } } },
-    tB: { name: 'Test B 2025, Aufgabe 4 (I-Glied)', before: 0, segs: [[2, 1], [5, 3], [7, 0], [8, -3], [10, -5], [11, 0]], t0: 0, t1: 11.5, on: { I: { K: 0.25 }, Tt: { Tt: 3 } } },
+    tA: { name: 'Test A 2025, Aufgabe 4 (PT1)', before: 0, segs: [[2, 2], [7, 1], [13, 4]], t0: -0.5, t1: 21, on: { PT1: { K: 1.5, T: 0.5 } } },
+    tB: { name: 'Test B 2025, Aufgabe 4 (I-Glied)', before: 0, segs: [[2, 2], [6, 0], [8, -4]], t0: 0, t1: 11.5, on: { I: { K: 0.25 }, Tt: { Tt: 3 } } },
     a29: { name: 'Skript Aufgabe 29 (PT1 mit Vorzustand)', before: 1.5, segs: [[0, 2]], t0: -2.5, t1: 7, on: { PT1: { K: 2, T: 1 } } },
   };
   const ps = $('#labPreset'); Object.entries(PRE).forEach(([k, v]) => ps.appendChild(h('option', { value: k }, v.name)));

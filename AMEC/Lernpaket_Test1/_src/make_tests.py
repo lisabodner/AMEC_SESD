@@ -274,5 +274,29 @@ fig1A('s1a', true);
   P.hline(2, { color: 'var(--c2)', width: 1, dash: '6 4' }); P.line(0, 0, 1, 2, { color: 'var(--c5)', width: 1.3 }); P.fn(t => t < 0 ? 0 : 2 * (1 - Math.exp(-t)), { color: 'var(--c1)', width: 2.4 }); })();
 fig1B('s1b', true); fig2A('s2a', true); fig2Bzp('s2bz', true); fig2Bpt2('s2b', true);
 '''
+
+import re as _re
+RK = r"<b>Vorgehen:</b> (1) Regelgröße \(x\) = was gemessen und konstant gehalten wird; (2) Sollwert \(w\); (3) Messglied in der Rückführung; (4) Regler = wer vergleicht, davor Summenpunkt ○ mit „−“ und \(e = w - x\); (5) Stellglied = womit eingegriffen wird, Signal dorthin = \(y\); (6) Regelstrecke = wo \(x\) „drin“ ist; (7) Störgrößen \(z\) von oben in die Strecke; (8) Begründung mit Messen – Vergleichen – Stellen und geschlossenem Wirkungsablauf. <i>Hintergrund:</i> Ohne Rückführung von \(x\) ist es eine Steuerung; eine gemessene Störung (Störgrößenaufschaltung) allein macht noch keine Regelung."
+RS = r"<b>Vorgehen:</b> (1) Größe benennen; (2) Wirkungskette „wenn … steigt, dann …“ verfolgen; (3) prüfen, ob sie zur selben Größe zurückkommt – sonst keine Rückkopplung; (4) verstärkend = positiv, abschwächend = negativ; (5) Beispiel der anderen Art kurz begründen."
+PT1S = r"<b>Vorgehen:</b> Sprungantwort \(K_P\hat x_e(1-e^{-t/T})\) ableiten → Anfangssteigung \(\frac{K_P\hat x_e}{T}\) (Tangente erreicht den Endwert nach \(T\)). Für beide Glieder gleichsetzen, \(\hat x_e\) kürzt sich, nach der Unbekannten umformen, Probe machen."
+GG = r"<b>Vorgehen:</b> Typ mit Checkliste bestimmen (sofort → P, Rampe → I, verzögert mit Knick → PT1, S-Form/Überschwingen → PT2, verschoben → Totzeit). \(K_P\) = Endwert ÷ Eingangswert an jeder Stufe prüfen; \(T\) = Zeit bis 63 % des Sprungs bzw. bis die Tangente den Endwert erreicht. Bei geänderten Parametern: \(K_P\) skaliert die Endwerte, \(T\) die Geschwindigkeit."
+IS = r"<b>Vorgehen:</b> Beim I-Glied ist die Steigung \(K_I\cdot x_e\). Ausgang in Abschnitte konstanter Steigung teilen, Steigung mit Steigungsdreieck ablesen, durch \(K_I\) dividieren → Eingang. Doppeltes \(K_I\) → doppelte Steigungen. PT1 zum selben Eingang: in jedem Abschnitt e-Bogen zum Zielwert \(K_P x_e\)."
+H = {
+ '1. Aquarium': RK, '1. Kühlschrank': RK, '1. Gewächshaus': RK,
+ '1. Rasenbewässerung': RK + r" Hier wird die Bodenfeuchtigkeit nicht gemessen → Steuerkette: Stellgröße → Stellglied → Steuerstrecke → „Regel“größe, Störgröße von oben.",
+ '2. Mikrofon': RS, '3. Rückkopplung': RS, '2. Schwimmerventil': RS,
+ '3. Gleiche Anfangssteigung': PT1S, '2. Gleiche Anfangssteigung': PT1S,
+ '4. Grundglied (2 P)</h3>\n<p><b>PT': GG, '4. I-Glied': IS,
+ '3. Schlitten': r"<b>Vorgehen:</b> Grundgesetz (\(F = ma\), \(M = J\alpha\)) nach der Ausgangsgröße umformen. Ist der Ausgang direkt proportional → P-Glied mit Faktor \(\frac1m\) bzw. \(\frac1J\). Ist seine Änderungsrate proportional (\(\dot v = a\)) → I-Glied.",
+ '4. Grundglied (2 P)</h3>\n<p><b>Totzeit': r"<b>Vorgehen:</b> Form von Ein- und Ausgang vergleichen: gleich, nur verschoben → Totzeitglied, \(T_t\) = Abstand der Sprünge. P-Glied: Werte mal \(K_P\). I-Glied: Steigung \(K_I\cdot x_e\) je Abschnitt, Geraden aneinanderhängen.",
+ '2. Wasserbehälter': r"<b>Vorgehen:</b> Zufluss bestimmt die Steigung der Höhe → I-Glied. Einheiten in SI (1 L = 0,001 m³, cm → m), <i>Zuwachs</i> \(\Delta x_a\) bilden, \(K_I = \frac{\Delta x_a}{x_e\Delta t}\) berechnen, Einheit \(\frac1{\mathrm m^2}\).",
+ '3. Zwei-Punkt-Regler': r"<b>Vorgehen:</b> Bei 0 starten, Heizung ein → PT1-Bogen Richtung 240 bis \(w+\Delta\); aus → Bogen Richtung 0 bis \(w-\Delta\); wiederholen (gleiche Bögen). Steigung ist umso größer, je weiter die Kurve von ihrer Asymptote entfernt ist. Heizleistung als Rechtecksignal in anderer Farbe.",
+ '4. Wendetangente': r"<b>Vorgehen:</b> S-Form ohne Überschwingen → PT2-Kriechfall; \(K_P\) = Endwert ÷ Sprunghöhe. Wendepunkt (steilste Stelle) suchen, Tangente anlegen, Schnittpunkte mit \(t\)-Achse und Endwert-Asymptote: bis zum ersten Schnitt \(T_u\), zwischen den Schnitten \(T_g\); \(T_u/T_g\) klein = gut regelbar. Kleineres \(d\) (&lt; 1) → Überschwingen.",
+}
+for k, v in H.items():
+    i = sol.find('<h3>' + k)
+    assert i >= 0, k
+    j = sol.index('</h3>', i) + 5
+    sol = sol[:j] + '<div class="bew" style="border-color:#1f5fd1;color:#000;font-size:10.2pt">' + v + '</div>' + sol[j:]
 (T / 'Probetests_Loesungen.html').write_text(page('AMEC Probetests Lösungen', sol, sol_js))
 print('ok')

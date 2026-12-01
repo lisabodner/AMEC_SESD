@@ -9,6 +9,7 @@ const C = { b: 'var(--c1)', r: 'var(--c2)', g: 'var(--c3)', v: 'var(--c4)', o: '
   document.querySelectorAll('article').forEach(a => {
     const isB = a.querySelector('.tag') && a.querySelector('.tag').textContent.startsWith('Bonus');
     if (isB && !bonus) { toc.insertAdjacentHTML('beforeend', '<div class="sep">Bonus: weitere leere Aufgaben</div>'); bonus = true; }
+    if (a.id.startsWith('t') && !window._tsep) { toc.insertAdjacentHTML('beforeend', '<div class="sep">Tests vom 12.12.2025</div>'); window._tsep = true; }
     const t = a.querySelector('h2').childNodes[0].textContent.trim();
     toc.insertAdjacentHTML('beforeend', `<a href="#${a.id}">${t}</a>`);
   });
@@ -153,5 +154,39 @@ function zpPlot(id, o, labels) {
   A.legend([{ label: 'Schwingfall d < 1', color: C.b }, { label: 'Grenzfall d = 1', color: C.g }, { label: 'Kriechfall d > 1', color: C.r }], { y: 150 });
   const B = mk('p25', { xmin: -0.5, xmax: 8, ymin: 0, ymax: 1.6, h: 240, ylabel: 'h', xstep: 1, ystep: 0.5 });
   B.step([[2, 1]], { color: C.b, width: 2.8 }); B.arrow(0, 1.25, 2, 1.25, { both: true, color: C.r, head: 6 }); B.text(1, 1.25, 'T_t', { anchor: 'middle', dy: -5, color: C.r });
+})();
+/* ===== Tests 2025 ===== */
+$('#rkA1').innerHTML = regelkreisSVG({ w: 'Solltemperatur 36,6 °C', x: 'Bluttemperatur im Zwischenhirn', y: 'Nervenimpulse (Anreiz zum Zittern)', z: 'Windgeschwindigkeit, Außentemperatur, Bewegung', regler: 'Zwischenhirn (Hypothalamus)', stellglied: 'Muskeln (Zittern)', strecke: 'Körper (Blut)', mess: 'temperaturempfindliche Nervenzellen im Zwischenhirn' }, { aufschaltung: 'Störgrößenaufschaltung: Thermorezeptoren der Haut' });
+$('#rkB1').innerHTML = regelkreisSVG({ w: 'gewünschte Wassertemperatur', x: 'Wassertemperatur', y: 'Kühlleistung', z: 'Sonneneinstrahlung, Lufttemperatur, Pinguine', regler: 'Steuerelektronik', stellglied: 'Kühlgeräte', strecke: 'Becken(wasser)', mess: 'Temperatursensoren' });
+$('#bA3').innerHTML = `<figure>${blockSVG('P', 'K_P ≈ 2,33 1/kg', { inL: 'F in N', outL: 'a in m/s²', w: 250 })}<figcaption>Kraft → Beschleunigung</figcaption></figure><figure>${blockSVG('I', 'K_I ≈ 45,5 1/(kg m²)', { inL: 'M in Nm', outL: 'n in 1/s', w: 260 })}<figcaption>Drehmoment → Drehzahl</figcaption></figure>`;
+$('#bA4').innerHTML = `<figure>${blockSVG('PT1', 'K_P = 1,5,  T = 0,5 s', { w: 260 })}<figcaption>ursprüngliches Grundglied</figcaption></figure>`;
+(function () {
+  const segs = [[2, 2], [7, 1], [13, 4]], xe = segFn(segs, 0);
+  const P = mk('pA4', { xmin: -0.5, xmax: 21, ymin: 0, ymax: 6.5, h: 320, ylabel: 'x_e, x_a', xstep: 1, ystep: 1 });
+  P.step(segs, { color: C.k, width: 1.6, dash: '1.5 3' });
+  P.path(simElement('PT1', { K: 1.5, T: 0.5 }, xe, -0.5, 21, 4000), { color: C.k, width: 2.6 });
+  P.path(simElement('PT1', { K: 0.75, T: 0.25 }, xe, -0.5, 21, 4000), { color: C.g, width: 2.4 });
+  P.line(2, 0, 2.5, 3, { color: C.o, width: 1.4 }); P.vline(2.5, { color: C.o, width: 1, dash: '3 3', from: 0, to: 3 }); P.text(2.5, 3, 'T = 0,5 s', { dx: 4, dy: -6, color: C.o, size: 12 });
+  P.legend([{ label: 'x_e (gegeben)', color: C.k, dash: '1.5 3' }, { label: 'x_a: K_P = 1,5, T = 0,5 s', color: C.k }, { label: 'halbe Parameter: K_P = 0,75, T = 0,25 s', color: C.g }], { x: 330, y: 32 });
+  const Q = mk('pA4b', { xmin: -0.5, xmax: 3, ymin: 0, ymax: 2, h: 230, ylabel: 'h', xstep: 0.5, ystep: 0.5 });
+  Q.hline(1.5, { color: C.r, width: 1, dash: '6 4' }); Q.line(0, 0, 0.5, 1.5, { color: C.o, width: 1.4 }); Q.dot(0.5, 1.5 * (1 - Math.exp(-1)), { color: C.g });
+  Q.fn(t => t < 0 ? 0 : 1.5 * (1 - Math.exp(-t / 0.5)), { color: C.b, width: 2.6 }); Q.text(0.5, 0.95, '63 % bei T = 0,5 s', { dx: 6, dy: 14, color: C.g, size: 12 });
+})();
+(function () {
+  const P = mk('pB2', { xmin: -0.2, xmax: 2, ymin: 0, ymax: 8, h: 270, ylabel: 'x_a (Sprung 1)', xstep: 0.2, ystep: 1, xlabelEvery: 2 });
+  P.line(0, 0, 0.2, 0.35, { color: C.o, width: 1.4 });
+  P.fn(t => t < 0 ? 0 : 7 * (1 - Math.exp(-t / 4)), { color: C.b, width: 2.6 }); P.fn(t => t < 0 ? 0 : 0.35 * (1 - Math.exp(-t / 0.2)), { color: C.r, width: 2.6 });
+  P.fn(t => 1.75 * t, { color: C.o, width: 1.2, dash: '5 4', from: 0 });
+  P.legend([{ label: 'K_P = 7, T = 4 s (Endwert 7)', color: C.b }, { label: 'K_P = 0,35, T = 0,2 s', color: C.r }, { label: 'gemeinsame Tangente, Steigung 1,75', color: C.o, dash: '5 4' }], { y: 30 });
+  P.text(1.95, 0.35, 'Endwert 0,35', { anchor: 'end', dy: -5, color: C.r, size: 12 });
+})();
+(function () {
+  const segs = [[2, 2], [6, 0], [8, -4]], xe = segFn(segs, 0);
+  const P = mk('pB4', { xmin: 0, xmax: 11.5, ymin: -4.5, ymax: 4, h: 340, ylabel: 'x_e, x_a', xstep: 1, ystep: 1 });
+  P.step(segs, { color: C.b, width: 2.4 });
+  P.path(simElement('I', { K: 0.25, x0: 0 }, xe, 0, 11.5, 3000), { color: C.k, width: 2.8 });
+  P.path(simElement('I', { K: 0.125, x0: 0 }, xe, 0, 11.5, 3000), { color: C.r, width: 2.2 });
+  P.step(segs.map(([t, v]) => [t + 3, v]), { color: C.g, width: 2.2, dash: '7 4' });
+  P.legend([{ label: 'x_a gegeben (K_I = 0,25 1/s)', color: C.k }, { label: 'x_e (Lösung)', color: C.b }, { label: 'K_I kleiner (0,125 1/s)', color: C.r }, { label: 'Totzeitglied T_t = 3 s', color: C.g, dash: '7 4' }], { x: 330, y: 250 });
 })();
 window.addEventListener('load', () => texRender());

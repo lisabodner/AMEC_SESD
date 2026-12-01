@@ -35,6 +35,10 @@ ol.sub > li { margin: 6px 0; }
 table.t { border-collapse: collapse; font-size: 14.5px; }
 table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 .top-btn { position: fixed; right: 18px; bottom: 18px; background: var(--accent); color: #fff; border-radius: 99px; padding: 8px 14px; text-decoration: none; font-size: 14px; }
+.how { background: var(--accent-soft); border-radius: 10px; padding: 10px 16px 6px; margin: 4px 0 14px; font-size: 14.5px; }
+.how p { margin: 2px 0 8px; } .how ol { margin: 2px 0 6px; padding-left: 22px; } .how li { margin: 3px 0; }
+.how-h, .lsg-h { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-top: 4px; }
+.lsg-h { color: var(--ok); margin: 6px 0 4px; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; } article { padding: 16px; } }
 @media print { body { background: #fff; } .top-btn, .toc { display: none; } article { border: 1px solid #ccc; } }
 </style>
@@ -50,6 +54,15 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a26">
   <h2>Aufgabe 26 <span class="tag">SRDP B_579 „Heizungstechnik“</span></h2>
   <div class="ang">Aufgabenpool AM (BHS), Item a) Differentialgleichung, b) Kosten- und Preistheorie, c) Änderungsmaße. Für AMEC ist vor allem <b>a)</b> wichtig, weil die DGL genau ein <b>PT1-Glied</b> ist.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>DGL 1. Ordnung:</b> Die <i>homogene</i> DGL erhält man, indem man alle Terme streicht, die nicht \(T\) oder seine Ableitung enthalten (die „Störfunktion“). Ihre Lösung findet man mit Trennung der Variablen; sie ist immer eine e-Funktion \(C\,e^{-at}\). Für \(t\to\infty\) wird ein stabiler Vorgang <i>stationär</i>: \(\frac{dT}{dt} = 0\) – daraus folgt die Asymptote.<br><b>Kostentheorie:</b> Gewinn = Erlös − Kosten; Nullstellen von \(G\) = Schnittpunkte von \(E\) und \(K\) (Gewinngrenzen); Extremstellen über \(G'(x) = 0\).<br><b>Änderungsmaße:</b> mittlere Änderungsrate = Differenzenquotient \(\frac{\Delta y}{\Delta x}\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>a1:</b> Klammer auflösen: \(\frac{dT}{dt} = ab - aT\). Der Term \(ab\) enthält kein \(T\) → streichen → \(\frac{dT}{dt} = -aT\).</li>
+<li><b>a2:</b> Homogene DGL lösen: \(\frac{dT}{T} = -a\,dt \Rightarrow \ln|T| = -at + c \Rightarrow T_h = C e^{-at}\). Die gegebene Lösung hat im Exponenten \(-\frac{t}{10}\). Exponenten vergleichen: \(-a t = -\frac{1}{10}t \Rightarrow a = 0{,}1\).</li>
+<li><b>a3:</b> \(T(0)\) = Funktionswert bei \(t = 0\) im Graphen ablesen (15). Für \(b\): stationären Zustand einsetzen, \(0 = a(b - T) \Rightarrow T = b\); der Graph nähert sich 20.</li>
+<li><b>b1:</b> Für mehrere \(x\)-Werte \(E(x) - K(x)\) aus dem Raster ablesen und eintragen; besonders: Nullstellen dort, wo sich \(E\) und \(K\) schneiden, \(G(0) = E(0) - K(0) = -d\) (Fixkosten), Maximum in der Mitte der Nullstellen. Punkte zu einer Parabel nach unten verbinden.</li>
+<li><b>b2:</b> \(G = E - K\) mit den Formeln einsetzen, nach Potenzen von \(x\) ordnen und mit \(ax^2 + bx + c\) vergleichen (Koeffizientenvergleich).</li>
+<li><b>b3:</b> Scheitel = Extremstelle: \(G'(x)\) bilden, null setzen, nach \(x\) auflösen.</li>
+<li><b>c1:</b> Werte zu den Jahren ablesen, für beide Zeiträume den Differenzenquotienten bilden und vergleichen. Achtung: Die Steilheit im Diagramm täuscht, wenn die Zeitachse ungleichmäßig ist.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <h3>a) Temperatur im Zimmer: \(\dfrac{dT}{dt} = a\cdot(b - T)\)</h3>
   <ol class="sub">
     <li><b>Homogene DGL:</b> \(\dfrac{dT}{dt} = -a\cdot T\) &nbsp;(gleichwertig: \(\dfrac{dT}{dt} + a\cdot T = 0\)).</li>
@@ -81,6 +94,13 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a27">
   <h2>Aufgabe 27 <span class="tag">Generator</span></h2>
   <div class="ang">Typenschild: Nenndrehzahl \(1500\ \frac1{\mathrm s}\), Nennspannung \(150\ \mathrm V\); \(x_e\) = Drehzahl, \(x_a\) = Spannung.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Ein <b>P-Glied</b> liegt vor, wenn der Ausgang zu jedem Zeitpunkt proportional zum Eingang ist, ohne Verzögerung. Beim Generator entsteht die Spannung durch Induktion, \(U \sim \frac{d\Phi}{dt}\), und die Flussänderung ist proportional zur Drehzahl → \(U \sim n\). Der Parameter ist \(K_P = \frac{x_a}{x_e}\) mit der Einheit \(\frac{[x_a]}{[x_e]}\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>Typ bestimmen:</b> Frag dich, ob der Ausgang verzögert, aufsummiert oder verschoben wird. Beim Generator nicht → P-Glied.</li>
+<li><b>Wertepaar finden:</b> Das Typenschild liefert ein zusammengehöriges Paar (Eingang 1500 1/s ↔ Ausgang 150 V).</li>
+<li><b>\(K_P\) berechnen:</b> Ausgang durch Eingang.</li>
+<li><b>Einheit:</b> Einheit von \(x_a\) durch Einheit von \(x_e\): \(\frac{\mathrm V}{1/\mathrm s} = \mathrm{V\,s}\).</li>
+<li><b>Blockschaltbild:</b> Kästchen mit P-Symbol (Sprung), Pfeile mit \(x_e\) und \(x_a\), Parameter darunter.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <p>Die induzierte Spannung ist ohne merkliche Verzögerung proportional zur Drehzahl → <b>P-Glied</b>.
   $$K_P = \frac{x_a}{x_e} = \frac{150\ \mathrm V}{1500\ \frac1{\mathrm s}} = 0{,}1\ \mathrm{V\cdot s}\qquad [K_P] = \frac{[x_a]}{[x_e]} = \frac{\mathrm V}{1/\mathrm s} = \mathrm{V\,s}$$</p>
   <div class="blkrow" id="b27"></div>
@@ -89,6 +109,13 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a28">
   <h2>Aufgabe 28 <span class="tag">gleiche Anfangssteigung</span></h2>
   <div class="ang">Zwei PT1-Glieder: \(K_{P,1} = 1,\ T_1 = 1\ \mathrm s,\ T_2 = 0{,}4\ \mathrm s\). Gleiche Anfangssteigung auf gleich großen Sprung – \(K_{P,2} = ?\)</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Sprungantwort des PT1-Glieds: \(x_a(t) = K_P\,\hat x_e\,(1 - e^{-t/T})\). Die <b>Anfangssteigung</b> ist die Ableitung bei \(t = 0\). Geometrisch: Die Tangente in \(t = 0\) erreicht den Endwert \(K_P\hat x_e\) genau nach der Zeit \(T\) – also Steigung = Endwert / \(T\). Das ist eine der zwei Bedeutungen von \(T\) (Aufgabe 19).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Sprungantwort aufschreiben.</li>
+<li>Ableiten (Kettenregel: \((e^{-t/T})' = -\frac1T e^{-t/T}\)): \(\dot x_a(t) = \frac{K_P\hat x_e}{T} e^{-t/T}\).</li>
+<li>\(t = 0\) einsetzen: \(e^0 = 1\), also Anfangssteigung \(\frac{K_P\hat x_e}{T}\).</li>
+<li>Für beide Glieder gleichsetzen. Da der Sprung gleich groß ist, kürzt sich \(\hat x_e\) weg.</li>
+<li>Nach der Unbekannten umformen und einsetzen. Plausibilitätscheck: kleineres \(T\) braucht kleineres \(K_P\), damit die Steigung gleich bleibt.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <p>Die Sprungantwort \(x_a(t) = K_P\hat x_e(1-e^{-t/T})\) hat die Ableitung \(\dot x_a(t) = \frac{K_P\hat x_e}{T}e^{-t/T}\), also die <b>Anfangssteigung \(\dot x_a(0) = \frac{K_P\,\hat x_e}{T}\)</b> (die Tangente in 0 erreicht nach \(T\) den Endwert \(K_P\hat x_e\)).
   $$\frac{K_{P,1}}{T_1} = \frac{K_{P,2}}{T_2}\ \Rightarrow\ K_{P,2} = K_{P,1}\cdot\frac{T_2}{T_1} = 1\cdot\frac{0{,}4\ \mathrm s}{1\ \mathrm s} = 0{,}4$$</p>
   <div class="erg">\(K_{P,2} = 0{,}4\). Das zweite Glied ist schneller (kleineres \(T\)), dafür niedriger – beide starten auf derselben Tangente.</div>
@@ -99,6 +126,14 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a29">
   <h2>Aufgabe 29 <span class="tag">PT1 mit Vorzustand</span></h2>
   <div class="ang">PT1, \(K_P = 2\), \(T = 1\ \mathrm s\), lange \(x_e = 1{,}5\) angelegt, dann Sprung auf \(x_e = 2\).</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>„Schon sehr lange angelegt“ heißt <b>eingeschwungen</b>: alle Ableitungen sind 0, aus der DGL \(T\dot x_a + x_a = K_P x_e\) bleibt \(x_a = K_P x_e\). Ein PT1-Glied läuft nach einem Sprung immer exponentiell vom aktuellen Wert zum neuen Endwert \(K_P\cdot x_{e,\text{neu}}\):<br>\(x_a(t) = x_\text{end} + (x_a(0) - x_\text{end})\,e^{-t/T}\). Nach \(T\) sind 63 % des <i>Sprungs</i> (nicht des Endwerts!) geschafft.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>Anfangswert:</b> \(x_a = K_P\cdot 1{,}5 = 3\) – für \(t &lt; 0\) eine waagrechte Linie.</li>
+<li><b>Neuer Endwert:</b> \(K_P\cdot 2 = 4\) – als strichlierte Asymptote einzeichnen.</li>
+<li><b>Sprung des Ausgangs:</b> \(4 - 3 = 1\).</li>
+<li><b>Tangente:</b> von \((0\,|\,3)\) bis \((T\,|\,4) = (1\,|\,4)\) zeichnen.</li>
+<li><b>63-%-Punkt:</b> \(3 + 0{,}63\cdot 1 \approx 3{,}63\) bei \(t = 1\) s markieren.</li>
+<li><b>Kurve:</b> startet tangential an der Tangente, geht durch den 63-%-Punkt und schmiegt sich an die Asymptote (nach ca. \(5T\) praktisch erreicht).</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <ul>
     <li>Eingeschwungen vorher: \(x_a = K_P\cdot 1{,}5 = 3\) (waagrecht für \(t &lt; 0\)).</li>
     <li>Neuer Endwert (Asymptote): \(K_P\cdot 2 = 4\).</li>
@@ -112,6 +147,12 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a30">
   <h2>Aufgabe 30 <span class="tag">Totzeitglied \(T_t = 10\ \mathrm s\)</span></h2>
   <div class="ang">Eingang: 2 von 5–10 s, −1 von 15–20 s, 1 von 30–35 s, sonst 0.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Totzeitglied: \(x_a(t) = x_e(t - T_t)\). Was am Eingang zum Zeitpunkt \(t\) passiert, erscheint am Ausgang zum Zeitpunkt \(t + T_t\) – Höhe und Form bleiben exakt gleich.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Alle Sprungstellen des Eingangs mit ihren Werten auflisten (5 s → 2, 10 s → 0, 15 s → −1, 20 s → 0, 30 s → 1, 35 s → 0).</li>
+<li>Zu jeder Zeit \(T_t = 10\) s addieren, die Werte unverändert übernehmen.</li>
+<li>Als Treppenfunktion zeichnen; vor 15 s ist der Ausgang 0 (vorher lag 0 an).</li>
+<li>Kontrollieren, was über den Diagrammrand hinausgeht (der letzte Puls beginnt bei 40 s).</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <p>Das Totzeitglied verschiebt das Signal unverändert um 10 s nach rechts: \(x_a = 2\) von 15–20 s, \(x_a = -1\) von 25–30 s, \(x_a = 1\) von 40–45 s (beginnt also genau am Rand des Diagramms).</p>
   <div class="plotbox" id="p30a"></div>
   <div class="plotbox" id="p30b"></div>
@@ -120,6 +161,13 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a31">
   <h2>Aufgabe 31 <span class="tag">Übung zu den Sprungantworten</span></h2>
   <div class="ang">Beliebiges stückweise konstantes \(x_e\) – Ausgänge verschiedener Grundglieder. Hier mit den Parametern aus dem Unterricht (Fotos im Skript).</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Bei stückweise konstantem Eingang reagiert jedes Glied auf jeden Sprung so, wie es seiner Sprungantwort entspricht – <b>ausgehend vom Wert, den es gerade hat</b>. Man zeichnet also Abschnitt für Abschnitt und hängt die Stücke aneinander.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>P-Glied:</b> jeden Eingangswert mit \(K_P\) multiplizieren, Sprünge an denselben Stellen.</li>
+<li><b>I-Glied:</b> in jedem Abschnitt ist die Steigung \(K_I\cdot x_e\). Geraden aneinanderhängen; bei \(x_e = 0\) waagrecht, bei \(x_e &lt; 0\) fallend. Der Ausgang springt nie.</li>
+<li><b>Totzeitglied:</b> ganzen Eingang um \(T_t\) nach rechts verschieben.</li>
+<li><b>PT1:</b> Zielwert im Abschnitt ist \(K_P\cdot x_e\). Vom aktuellen Wert aus einen e-Bogen zum Zielwert zeichnen; die Tangente am Sprung erreicht den Zielwert nach \(T\). Ist der Abschnitt kurz, wird der Zielwert nicht erreicht.</li>
+<li><b>PT2:</b> an jeder Sprungstelle beginnt die Kurve <i>waagrecht</i> (die Steigung kann nicht springen). Kriechfall: langsamer, S-förmiger als PT1. Schwingfall: überschießt den Zielwert und schwingt ein.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <div class="plotbox" id="p31"></div>
   <div id="l31" style="font-size:14px;line-height:1.9"></div>
   <ul>
@@ -134,13 +182,23 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 
 <article id="a32">
   <h2>Aufgabe 32 <span class="tag">Förderband</span></h2>
-  <p>$$T_t = \frac{L}{v} = \frac{2\ \mathrm m}{10\ \frac{\mathrm m}{\mathrm s}} = 0{,}2\ \mathrm s$$</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Die Totzeit ist eine reine <b>Laufzeit</b>: die Zeit, die das Material vom Eingang bis zum Ausgang braucht. Bei konstanter Geschwindigkeit gilt \(t = \frac{s}{v}\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Weg (Bandlänge) und Geschwindigkeit identifizieren.</li><li>\(T_t = \frac{L}{v}\) einsetzen.</li><li>Einheit kontrollieren: \(\frac{\mathrm m}{\mathrm m/\mathrm s} = \mathrm s\).</li></ol></div><div class="lsg-h">Lösung</div><p>$$T_t = \frac{L}{v} = \frac{2\ \mathrm m}{10\ \frac{\mathrm m}{\mathrm s}} = 0{,}2\ \mathrm s$$</p>
   <div class="erg">Die Totzeit beträgt 0,2 s.</div>
 </article>
 
 <article id="a33">
   <h2>Aufgabe 33 <span class="tag">I-Glied mit Vorzustand</span></h2>
   <div class="ang">\(K_I = 0{,}5\ \frac1{\mathrm s}\), \(x_a(0) = 2\), Sprung des Eingangs auf \(x_e = -1\).</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>I-Glied mit Vorzustand: \(x_a(t) = x_a(0) + K_I\int_0^t x_e\,d\tilde t\). Bei konstantem Eingang ist das eine <b>Gerade</b> mit Startwert \(x_a(0)\) und Steigung \(K_I\cdot x_e\). Ist der Eingang 0, ändert sich der Ausgang nicht.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Vor dem Sprung (\(x_e = 0\)): Steigung 0 → \(x_a\) bleibt konstant 2.</li>
+<li>Nach dem Sprung: Steigung \(K_I\cdot x_e = 0{,}5\cdot(-1) = -0{,}5\) pro Sekunde.</li>
+<li>Geradengleichung aufstellen: \(x_a(t) = 2 - 0{,}5t\).</li>
+<li>Ein paar Punkte berechnen (z. B. \(t = 2 \Rightarrow 1\)), Nullstelle \(t = 4\) s.</li>
+<li>Zeichnen: waagrecht bis 0, dann fallende Gerade durch die berechneten Punkte.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <p>Steigung \(= K_I\cdot x_e = 0{,}5\cdot(-1) = -0{,}5\ \frac1{\mathrm s}\). Vor dem Sprung (\(x_e = 0\)) bleibt \(x_a = 2\) konstant, danach fällt es linear:
   $$x_a(t) = 2 - 0{,}5\,t \qquad x_a(1) = 1{,}5,\ x_a(2) = 1,\ x_a(3) = 0{,}5,\ x_a(4) = 0$$</p>
   <div class="plotbox" id="p33" style="max-width:520px"></div>
@@ -148,7 +206,14 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 
 <article id="a34">
   <h2>Aufgabe 34 <span class="tag">zylindrischer Behälter</span></h2>
-  <p>Volumen \(V = A\cdot h\) mit \(A = \frac{\pi D^2}{4}\). Der Zufluss \(x_e = \dot V\) ändert die Höhe: \(\dot x_a = \dot h = \frac{\dot V}{A} = \frac{1}{A}\,x_e\). Vergleich mit \(\dot x_a = K_I\,x_e\):
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Der Zufluss in \(\frac{\mathrm m^3}{\mathrm s}\) ist die zeitliche Änderung des Volumens: \(x_e = \dot V\). Beim Zylinder ist \(V = A\cdot h\) mit der Kreisfläche \(A = \frac{\pi D^2}{4}\). Ein I-Glied ist definiert durch \(\dot x_a = K_I\,x_e\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Volumen durch die Höhe ausdrücken: \(V = A\cdot h\).</li>
+<li>Nach der Zeit ableiten (\(A\) ist konstant): \(\dot V = A\cdot\dot h\).</li>
+<li>Bezeichnungen einsetzen: \(x_e = A\cdot\dot x_a \Rightarrow \dot x_a = \frac1A x_e\).</li>
+<li>Mit der I-Glied-Definition vergleichen → \(K_I = \frac1A\).</li>
+<li>\(A = \frac{\pi D^2}{4}\) einsetzen → \(K_I = \frac{4}{\pi D^2}\); Einheit \(\frac{\mathrm m}{\mathrm m^3/\mathrm s\cdot\mathrm s} = \frac1{\mathrm m^2}\).</li></ol></div><div class="lsg-h">Lösung</div><p>Volumen \(V = A\cdot h\) mit \(A = \frac{\pi D^2}{4}\). Der Zufluss \(x_e = \dot V\) ändert die Höhe: \(\dot x_a = \dot h = \frac{\dot V}{A} = \frac{1}{A}\,x_e\). Vergleich mit \(\dot x_a = K_I\,x_e\):
   $$K_I = \frac{1}{A} = \frac{4}{\pi D^2}\qquad [K_I] = \frac{[x_a]}{[x_e]\cdot\mathrm s} = \frac{\mathrm m}{\frac{\mathrm m^3}{\mathrm s}\cdot\mathrm s} = \frac{1}{\mathrm m^2}$$</p>
   <div class="erg">\(K_I = \dfrac{4}{\pi D^2}\) in \(\frac{1}{\mathrm m^2}\) – je breiter der Behälter, desto langsamer steigt das Wasser.</div>
 </article>
@@ -156,6 +221,13 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <article id="a35">
   <h2>Aufgabe 35 <span class="tag">\(K_I\) aus Messwerten</span></h2>
   <div class="ang">Vorher 20 cm, nach 4 s bei \(x_e = 3\ \frac{\mathrm L}{\mathrm s}\) gemessen: 140 cm.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Beim I-Glied mit <b>konstantem</b> Eingang wächst der Ausgang linear: \(\Delta x_a = K_I\cdot x_e\cdot\Delta t\). Wichtig: Es zählt nur der <b>Zuwachs</b> \(\Delta x_a\), nicht der absolute Wasserstand. Für saubere Einheiten in SI umrechnen: \(1\ \mathrm L = 1\ \mathrm{dm^3} = 0{,}001\ \mathrm{m^3}\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Einheiten umrechnen: \(3\ \frac{\mathrm L}{\mathrm s} = 0{,}003\ \frac{\mathrm m^3}{\mathrm s}\), 20 cm = 0,2 m, 140 cm = 1,4 m.</li>
+<li>Zuwachs berechnen: \(\Delta x_a = 1{,}4 - 0{,}2 = 1{,}2\) m (häufiger Fehler: 1,4 m verwenden).</li>
+<li>Formel nach \(K_I\) umformen: \(K_I = \frac{\Delta x_a}{x_e\,\Delta t}\).</li>
+<li>Einsetzen und ausrechnen.</li>
+<li>Einheit bestimmen und plausibel prüfen: \(\frac1{K_I}\) ist die Grundfläche des Behälters.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
   <p>Umrechnen: \(x_e = 3\ \frac{\mathrm L}{\mathrm s} = 0{,}003\ \frac{\mathrm m^3}{\mathrm s}\), Anstieg \(\Delta x_a = 1{,}40\ \mathrm m - 0{,}20\ \mathrm m = 1{,}2\ \mathrm m\). Beim I-Glied mit konstantem Eingang gilt \(\Delta x_a = K_I\cdot x_e\cdot\Delta t\):
   $$K_I = \frac{\Delta x_a}{x_e\cdot\Delta t} = \frac{1{,}2\ \mathrm m}{0{,}003\ \frac{\mathrm m^3}{\mathrm s}\cdot 4\ \mathrm s} = 100\ \frac{1}{\mathrm m^2}$$</p>
   <div class="erg">\(K_I = 100\ \mathrm m^{-2}\) (entspricht einer Grundfläche von \(A = \frac1{K_I} = 0{,}01\ \mathrm m^2 = 100\ \mathrm{cm}^2\)). In cm und L gerechnet: \(K_I = \frac{120\ \mathrm{cm}}{3\ \mathrm L/\mathrm s\cdot 4\ \mathrm s} = 10\ \frac{\mathrm{cm}}{\mathrm L}\) – gleicher Wert, andere Einheit.</div>
@@ -163,7 +235,14 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 
 <article id="a36">
   <h2>Aufgabe 36 <span class="tag">Drehmoment</span></h2>
-  <p>Grundgleichung der Drehbewegung: \(M = J\cdot\alpha\) (Analogie zu \(F = m\cdot a\)).</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>Analogie Translation ↔ Rotation:</b> Kraft \(F\) ↔ Drehmoment \(M\), Masse \(m\) ↔ Trägheitsmoment \(J\), Beschleunigung \(a\) ↔ Winkelbeschleunigung \(\alpha\), Geschwindigkeit \(v\) ↔ Winkelgeschwindigkeit \(\omega\). Grundgesetze: \(F = m a\), \(M = J\alpha\). Weiters \(\alpha = \dot\omega\) und \(\omega = 2\pi n\) (Drehzahl \(n\) in Umdrehungen pro Sekunde).<br><b>P oder I?</b> Ist der Ausgang selbst proportional zum Eingang → P. Ist seine <i>Änderungsrate</i> proportional zum Eingang → I.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Grundgleichung \(M = J\alpha\) hinschreiben und nach der Ausgangsgröße umformen: \(\alpha = \frac1J M\) → direkt proportional → P-Glied, \(K_P = \frac1J\).</li>
+<li>Für die Drehzahl: \(\alpha = \dot\omega\) einsetzen → \(\dot\omega = \frac1J M\) → die Änderung ist proportional → I-Glied mit \(K_I = \frac1J\) für \(\omega\).</li>
+<li>Auf Drehzahl umrechnen: \(n = \frac{\omega}{2\pi} \Rightarrow \dot n = \frac{1}{2\pi J}M\) → \(K_I = \frac{1}{2\pi J}\).</li>
+<li>Einheiten: \(\frac{1}{\mathrm{kg\,m^2}}\) (bei Zahlenwerten einsetzen, z. B. Test A).</li>
+<li>Blockschaltbilder mit den passenden Symbolen (Sprung bzw. Rampe) und Parametern zeichnen.</li></ol></div><div class="lsg-h">Lösung</div><p>Grundgleichung der Drehbewegung: \(M = J\cdot\alpha\) (Analogie zu \(F = m\cdot a\)).</p>
   <ul>
     <li><b>Drehmoment → Winkelbeschleunigung:</b> \(\alpha = \frac1J\,M\) – sofort, ohne Verzögerung → <b>P-Glied</b>, \(K_P = \frac1J\), Einheit \(\frac{1}{\mathrm{kg\,m^2}}\) \(\left(=\frac{1/\mathrm s^2}{\mathrm{N\,m}}\right)\).</li>
     <li><b>Drehmoment → Drehzahl:</b> \(\omega = \int\alpha\,dt = \frac1J\int M\,dt\) → <b>I-Glied</b> mit \(K_I = \frac1J\) für die Winkelgeschwindigkeit \(\omega\). Für die Drehzahl \(n = \frac{\omega}{2\pi}\) (Umdrehungen pro Sekunde): \(K_I = \frac{1}{2\pi J}\).</li>
@@ -176,14 +255,25 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 <!-- ======= Bonus ======= -->
 <article id="a37">
   <h2>Aufgabe 37 <span class="tag">Bonus · Parallelschaltung</span></h2>
-  <p><b>Regel:</b> Die Sprungantwort der Parallelschaltung ist die <b>Summe</b> der einzelnen Sprungantworten (punktweise addieren).</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>In der Parallelschaltung bekommen beide Glieder <b>dasselbe</b> Eingangssignal, und der Summenpunkt addiert die Ausgänge: \(x_a = x_{a,1} + x_{a,2}\). Das gilt zu jedem Zeitpunkt, also auch für die Sprungantworten.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Beide Einzel-Sprungantworten dünn einzeichnen.</li><li>An markanten Stellen addieren: bei \(t = 0^+\), bei ein paar Zwischenzeiten, Endwert bzw. Verhalten für große \(t\).</li><li>Auch die Steigungen addieren sich (z. B. Rampe + Schwingung = schwingende Rampe).</li><li>Die Summenkurve durch diese Punkte zeichnen.</li></ol></div><div class="lsg-h">Lösung</div><p><b>Regel:</b> Die Sprungantwort der Parallelschaltung ist die <b>Summe</b> der einzelnen Sprungantworten (punktweise addieren).</p>
   <div class="two"><div><div class="plotbox" id="p37a"></div><div class="cap">PT1 ∥ P: springt sofort auf \(K_{P,2}\), dann kommt der PT1-Anteil dazu.</div></div>
   <div><div class="plotbox" id="p37b"></div><div class="cap">PT2 (Schwingfall) ∥ I: die Schwingung „reitet“ auf der Rampe.</div></div></div>
 </article>
 
 <article id="a38">
   <h2>Aufgabe 38 <span class="tag">Bonus · Becken-DGL lösen</span></h2>
-  <p>\(\dot T_1 = \frac{z}{m_1}(T_0 - T_1)\). Trennung der Variablen:
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>Trennung der Variablen:</b> alle \(T_1\) auf eine Seite, alle \(t\) auf die andere, dann beide Seiten integrieren. Die Integrationskonstante bestimmt man aus dem Anfangswert. Danach vergleicht man mit der PT1-Form \(T\dot x_a + x_a = K_P x_e\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>DGL hinschreiben: \(\frac{dT_1}{dt} = \frac{z}{m_1}(T_0 - T_1)\).</li>
+<li>Trennen: \(\frac{dT_1}{T_0 - T_1} = \frac{z}{m_1}dt\).</li>
+<li>Integrieren: links \(-\ln|T_0 - T_1|\) (innere Ableitung −1!), rechts \(\frac{z}{m_1}t + C_1\).</li>
+<li>Mit −1 multiplizieren, e-hoch: \(T_0 - T_1 = C\,e^{-zt/m_1}\).</li>
+<li>Nach \(T_1\) auflösen, \(t = 0\) einsetzen → \(C = T_0 - T_1(0)\).</li>
+<li>Vergleich mit der PT1-Lösung → \(T = \frac{m_1}{z}\), \(K_P = 1\).</li></ol></div><div class="lsg-h">Lösung</div><p>\(\dot T_1 = \frac{z}{m_1}(T_0 - T_1)\). Trennung der Variablen:
   $$\int\frac{dT_1}{T_0 - T_1} = \int\frac{z}{m_1}\,dt \Rightarrow -\ln|T_0 - T_1| = \frac{z}{m_1}t + C_1 \Rightarrow T_0 - T_1 = C\,e^{-\frac{z}{m_1}t}$$
   $$\boxed{T_1(t) = T_0 + \bigl(T_1(0) - T_0\bigr)\,e^{-\frac{z}{m_1}t}}$$
   Sprungantwort (\(T_1(0) = 0\), \(T_0 = 1\)): \(T_1(t) = 1 - e^{-t/T}\) mit \(T = \frac{m_1}{z}\) und \(K_P = 1\) → PT1-Glied. Großes Becken oder kleiner Zufluss → große Zeitkonstante → langsame Angleichung.</p>
@@ -191,7 +281,13 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 
 <article id="a39">
   <h2>Aufgabe 39 <span class="tag">Bonus · Überlaufkaskade</span></h2>
-  <ul>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>Reihenschaltung:</b> Der Ausgang des ersten Glieds ist der Eingang des zweiten. Beim PT1 ist die Steigung proportional zur Differenz „Eingang − Ausgang“ (\(\dot x_a = \frac1T(K_P x_e - x_a)\)). Ist diese Differenz 0, ist auch die Steigung 0.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Becken 1 ist ein PT1 (aus Beispiel 16) mit \(T_1 = \frac{m_1}{z}\).</li>
+<li>Becken 2 bekommt als „Eingang“ Wasser mit Temperatur \(T_1(t)\). Am Anfang ist \(T_1 = T_2\) → Differenz 0 → <b>Startsteigung 0</b>.</li>
+<li>Mit steigendem \(T_1\) wächst die Differenz → \(T_2\) wird schneller, später langsamer → S-Form (wie PT2-Kriechfall).</li>
+<li>Größere Becken → größere Zeitkonstanten → alles verzögert. Ein drittes Becken: noch flacherer Start.</li></ol></div><div class="lsg-h">Lösung</div><ul>
     <li><b>Startsteigung von \(T_2\) ist 0:</b> Am Anfang fließt in Becken 2 Wasser mit der Temperatur \(T_1(0) = T_2(0)\) – also gleich warm, nichts ändert sich. Erst wenn \(T_1\) gestiegen ist, beginnt \(T_2\) zu steigen.</li>
     <li>\(T_2\) hat damit den Verlauf eines PT2-Glieds im Kriechfall (zwei PT1 in Reihe) mit \(T_1 = \frac{m_1}{z}\), \(T_2 = \frac{m_2}{z}\), \(K_P = 1\).</li>
     <li><b>Behältergrößen:</b> größere Massen → größere Zeitkonstanten → alles langsamer. Die Verzögerung von \(T_2\) wächst mit beiden Beckengrößen.</li>
@@ -203,39 +299,206 @@ table.t td, table.t th { border: 1px solid var(--line); padding: 4px 10px; }
 
 <article id="a40">
   <h2>Aufgabe 40 &amp; 41 <span class="tag">Bonus · D- und DT1-Glied</span></h2>
-  <p><b>D-Glied:</b> Die Ableitung eines Sprungs ist bei \(t = 0\) unendlich groß (unendlich kurzer Impuls, „Dirac-Stoß“ mit Gewicht \(K_D\)), sonst 0. <b>DT1:</b> \(h(t) = \frac{K_D}{T}\,e^{-t/T}\) – springt auf \(\frac{K_D}{T}\) und klingt mit \(T\) ab; die Fläche unter der Kurve bleibt \(K_D\).</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Das D-Glied gibt die <b>Ableitung</b> des Eingangs aus. Ein Sprung hat bei \(t=0\) unendlich große Steigung, sonst Steigung 0. Das DT1-Glied (D + PT1 in Reihe) verteilt diesen Ausschlag über die Zeit, die Fläche \(\int h\,dt = K_D\) bleibt gleich.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>D-Glied: Steigung des Eingangs überlegen → nur bei \(t = 0\) ≠ 0 → senkrechter Pfeil (Impuls).</li><li>DT1: Startwert \(\frac{K_D}{T}\), dann exponentiell abklingend mit \(T\).</li><li>Kontrolle: Fläche unter der Kurve = Starthöhe · \(T\) = \(K_D\).</li></ol></div><div class="lsg-h">Lösung</div><p><b>D-Glied:</b> Die Ableitung eines Sprungs ist bei \(t = 0\) unendlich groß (unendlich kurzer Impuls, „Dirac-Stoß“ mit Gewicht \(K_D\)), sonst 0. <b>DT1:</b> \(h(t) = \frac{K_D}{T}\,e^{-t/T}\) – springt auf \(\frac{K_D}{T}\) und klingt mit \(T\) ab; die Fläche unter der Kurve bleibt \(K_D\).</p>
   <div class="plotbox" id="p40" style="max-width:640px"></div>
 </article>
 
 <article id="a42">
   <h2>Aufgabe 42 <span class="tag">Bonus · Zwei-Punkt-Regler (PT1)</span></h2>
-  <p>Der Temperaturverlauf setzt sich zusammen aus Stücken von <b>Exponentialbögen (PT1-Sprungantworten)</b> – abwechselnd Aufheizen und Abkühlen, mit verschiedenen Asymptoten und Anfangswerten (\(w\pm\Delta\), ganz am Anfang 0). Die Asymptote des ersten Teilstücks ist die Temperatur, die <b>bei Dauerheizen</b> erreicht würde (\(K_S\), punktierte Linie). Die Heizleistung springt zwischen 100 % und 0.</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Der Zwei-Punkt-Regler kennt nur <b>Ein</b> (volle Leistung) und <b>Aus</b>. Mit Hysterese schaltet er bei \(w + \Delta\) aus und bei \(w - \Delta\) ein. Während „Ein“ verhält sich die PT1-Strecke wie bei einem Sprung auf volle Leistung (Bogen Richtung \(K_S\)), während „Aus“ wie bei einem Sprung auf 0 (Bogen Richtung Umgebung). Die Steigung eines PT1-Bogens ist umso größer, je weiter die Kurve von ihrer Asymptote entfernt ist.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Punktierte Linie beschriften: \(K_S\) = Temperatur bei Dauerheizen (Asymptote beim Aufheizen).</li>
+<li>Bei 0 starten, Heizung ein: e-Bogen Richtung \(K_S\) bis zur Linie \(w + \Delta\).</li>
+<li>Dort Heizung aus: e-Bogen Richtung 0 bis \(w - \Delta\).</li>
+<li>Dort wieder ein, Bogen Richtung \(K_S\) bis \(w + \Delta\) … periodisch wiederholen; alle Aufheiz- bzw. Abkühlstücke sind gleich (Copy-Paste).</li>
+<li>Heizleistung in anderer Farbe als Rechtecksignal: ein, solange die Temperatur steigt; aus, solange sie fällt.</li></ol></div><div class="lsg-h">Lösung</div><p>Der Temperaturverlauf setzt sich zusammen aus Stücken von <b>Exponentialbögen (PT1-Sprungantworten)</b> – abwechselnd Aufheizen und Abkühlen, mit verschiedenen Asymptoten und Anfangswerten (\(w\pm\Delta\), ganz am Anfang 0). Die Asymptote des ersten Teilstücks ist die Temperatur, die <b>bei Dauerheizen</b> erreicht würde (\(K_S\), punktierte Linie). Die Heizleistung springt zwischen 100 % und 0.</p>
   <div class="plotbox" id="p42"></div>
 </article>
 
 <article id="a43">
   <h2>Aufgabe 43 <span class="tag">Bonus · zwei Führungsgrößen</span></h2>
-  <p>Bei \(w_1\) (weit unter \(K_S\)) heizt die Strecke steil auf → <b>kurze Heizphasen</b>, aber sie kühlt flach ab → lange Abkühlphasen. Bei \(w_2\) (nahe \(K_S\)) ist es umgekehrt: flaches Aufheizen (lang), steiles Abkühlen (kurz). Die Steigungen ergeben sich aus dem Abstand zur jeweiligen Asymptote.</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Die Steigung eines PT1-Bogens ist proportional zum <b>Abstand zur Asymptote</b>: beim Heizen der Abstand zu \(K_S\), beim Abkühlen der Abstand zur Umgebung (0).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Für \(w_1\): Abstand zu \(K_S\) groß → steiles Heizen (kurz); Abstand zu 0 klein → flaches Abkühlen (lang).</li><li>Für \(w_2\): umgekehrt.</li><li>Beide Verläufe mit diesen Steigungen zwischen den Hysteresegrenzen zeichnen.</li></ol></div><div class="lsg-h">Lösung</div><p>Bei \(w_1\) (weit unter \(K_S\)) heizt die Strecke steil auf → <b>kurze Heizphasen</b>, aber sie kühlt flach ab → lange Abkühlphasen. Bei \(w_2\) (nahe \(K_S\)) ist es umgekehrt: flaches Aufheizen (lang), steiles Abkühlen (kurz). Die Steigungen ergeben sich aus dem Abstand zur jeweiligen Asymptote.</p>
   <div class="plotbox" id="p43"></div>
 </article>
 
 <article id="a44">
   <h2>Aufgabe 44 <span class="tag">Bonus · Kennlinie</span></h2>
-  <div class="two"><div class="plotbox" id="p44"></div>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Die <b>Kennlinie</b> zeigt die Stellgröße \(y\) über der Regeldifferenz \(e = w - x\). Bei Hysterese hängt \(y\) zwischen \(-\Delta\) und \(+\Delta\) von der Vorgeschichte ab. Eine <b>Funktion</b> verlangt, dass jedem \(e\) genau ein \(y\) zugeordnet ist.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Achsen beschriften: rechts „zu kalt“ (\(e &gt; 0\)), links „zu warm“.</li><li>Unteren Ast \(y = 0\) bis \(e = +\Delta\), dort senkrecht hoch (einschalten).</li><li>Oberen Ast \(y = 1\) bis \(e = -\Delta\), dort senkrecht hinunter (ausschalten); Pfeile für die Durchlaufrichtung.</li><li>Hysteresebreite \(2\Delta\) markieren und begründen, warum es keine Funktion ist.</li></ol></div><div class="lsg-h">Lösung</div><div class="two"><div class="plotbox" id="p44"></div>
   <div><p>Für \(e = w - x &gt; \Delta\) (zu kalt) wird geheizt, für \(e &lt; -\Delta\) (zu warm) nicht. Dazwischen hängt der Zustand von der Vorgeschichte ab (Pfeile). Hysteresebreite \(2\Delta\).</p>
   <p><b>Keine Funktion</b>, weil man einer Temperatur (einem \(e\) zwischen \(-\Delta\) und \(\Delta\)) nicht eindeutig einen Heizzustand zuordnen kann – das Bügeleisen kann bei derselben Temperatur heizen (beim Aufheizen) oder nicht heizen (beim Abkühlen).</p></div></div>
 </article>
 
 <article id="a45">
   <h2>Aufgabe 45 <span class="tag">Bonus · Zwei-Punkt-Regler bei PT2</span></h2>
-  <p>Eine PT2-Strecke kann ihre Steigung nicht sprunghaft ändern: Nach dem Abschalten bei \(w+\Delta\) steigt die Temperatur noch weiter (Überschwingen über \(w+\Delta\)), nach dem Einschalten bei \(w-\Delta\) fällt sie noch weiter. Die Schwankung ist deshalb <b>größer als die Hysterese</b>, die Ecken sind abgerundet.</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Eine PT2-Strecke hat Trägheit „zweiter Ordnung“: Nach einer Umschaltung bleibt die Steigung erst erhalten und ändert sich nur allmählich (Anfangssteigung einer PT2-Sprungantwort ist 0 – bezogen auf die neue Richtung).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Aufheizen wie gewohnt bis \(w + \Delta\).</li><li>Nach dem Ausschalten läuft die Kurve mit ihrer Steigung weiter nach oben, wird flacher und kehrt erst dann um → Überschwingen über \(w + \Delta\).</li><li>Ebenso unten unter \(w - \Delta\).</li><li>Ecken rund zeichnen; Schwankung größer als \(2\Delta\).</li></ol></div><div class="lsg-h">Lösung</div><p>Eine PT2-Strecke kann ihre Steigung nicht sprunghaft ändern: Nach dem Abschalten bei \(w+\Delta\) steigt die Temperatur noch weiter (Überschwingen über \(w+\Delta\)), nach dem Einschalten bei \(w-\Delta\) fällt sie noch weiter. Die Schwankung ist deshalb <b>größer als die Hysterese</b>, die Ecken sind abgerundet.</p>
   <div class="plotbox" id="p45"></div>
 </article>
 
 <article id="a2325">
   <h2>Aufgabe 23 &amp; 25 <span class="tag">Bonus · Skizzen</span></h2>
-  <p><b>23:</b> Anfangswerte \(x_a(0) = 0,\ \dot x_a(0) = 0\), \(x_e = \sigma(t)\). Für \(t\to\infty\) werden die Ableitungen null, also \(x_a\to K_P\). Je nach \(d\): Schwing-, Grenz- oder Kriechfall. <b>25:</b> Sprungantwort des Totzeitglieds = um \(T_t\) verschobener Einheitssprung.</p>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Sprungantwort = Antwort auf \(x_e = \sigma(t)\) mit allen Anfangswerten 0. Endwert aus der DGL: Ableitungen null setzen.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>PT2: Ableitungen → 0 ergibt \(x_a = K_P\); Start mit Steigung 0; Form je nach \(d\).</li><li>Totzeit: Einheitssprung um \(T_t\) nach rechts verschieben.</li></ol></div><div class="lsg-h">Lösung</div><p><b>23:</b> Anfangswerte \(x_a(0) = 0,\ \dot x_a(0) = 0\), \(x_e = \sigma(t)\). Für \(t\to\infty\) werden die Ableitungen null, also \(x_a\to K_P\). Je nach \(d\): Schwing-, Grenz- oder Kriechfall. <b>25:</b> Sprungantwort des Totzeitglieds = um \(T_t\) verschobener Einheitssprung.</p>
   <div class="two"><div class="plotbox" id="p23"></div><div class="plotbox" id="p25"></div></div>
+</article>
+
+
+<!-- ======= Tests 2025 ======= -->
+<article id="tA1">
+  <h2>Test A (12.12.2025) – Aufgabe 1 <span class="tag">Test 2025 · Körpertemperatur (3 P)</span></h2>
+  <div class="ang">Körpertemperatur um 36,6 °C, Bluttemperatur wird von Nervenzellen im Zwischenhirn gemessen, am Weihnachtsmarkt beeinflusst die Windgeschwindigkeit, wie stark man zittert. Vollständiges Blockschaltbild + Begründung.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Eine <b>Regelung</b> misst die Regelgröße fortlaufend, vergleicht sie mit dem Sollwert und passt die Stellgröße an, um die Abweichung zu verkleinern (DIN IEC 60050-351). Kennzeichen ist der <b>geschlossene Wirkungsablauf</b> = negative Rückkopplung. Eine <b>Steuerung</b> hat keine Rückführung von \(x\) und reagiert daher nicht auf Störungen. Eine <b>Störgrößenaufschaltung</b> misst eine Störung direkt und lässt den Regler schon reagieren, bevor sich \(x\) ändert – sie ist eine Ergänzung, aber für sich allein keine Regelung.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>Regelgröße \(x\) finden:</b> Frage dich „Was soll konstant gehalten werden und wird <i>gemessen</i>?“ – das ist der Istwert.</li>
+<li><b>Führungsgröße \(w\):</b> der gewünschte Wert dieser Größe (Sollwert, meist eine Zahl in der Angabe).</li>
+<li><b>Messglied:</b> Womit wird \(x\) gemessen? Es sitzt in der Rückführung von \(x\) zurück zum Summenpunkt.</li>
+<li><b>Regler:</b> Wer vergleicht Soll- und Istwert und „entscheidet“? Vor ihm liegt der Summenpunkt ○ mit „−“ beim zurückgeführten \(x\); dazwischen läuft \(e = w - x\).</li>
+<li><b>Stellglied und Stellgröße \(y\):</b> Womit wird tatsächlich eingegriffen (Ventil, Heizstab, Kühlgerät, Muskel …)? Das Signal vom Regler zum Stellglied ist \(y\) (wie im Skript S. 2).</li>
+<li><b>Regelstrecke:</b> Das Ding, in dem sich \(x\) befindet und das vom Stellglied beeinflusst wird.</li>
+<li><b>Störgrößen \(z\):</b> Alles, was \(x\) ungewollt verändert – Pfeil von oben in die Regelstrecke. Mehrere Störungen nennen.</li>
+<li><b>Symbole prüfen:</b> Pfeile für Größen, Kästchen für Glieder, Verzweigungspunkt ● bei \(x\), Summenpunkt ○ mit „−“.</li>
+<li><b>Begründen:</b> Die drei Schritte <i>Messen – Vergleichen – Stellen</i> und den <i>geschlossenen Wirkungsablauf</i> (x wirkt über den Kreis auf sich selbst zurück) am konkreten Beispiel ausformulieren.</li><li><b>Besonderheit hier:</b> Die Angabe sagt, dass der Wind beeinflusst, <i>wie stark gezittert wird</i> – also wirkt eine Störung direkt auf die Reaktion. Das ist der Hinweis auf eine Störgrößenaufschaltung (strichliert von \(z\) zum Regler).</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
+  <div id="rkA1" style="margin:8px 0"></div>
+  <ul>
+    <li><b>Führungsgröße \(w\):</b> Solltemperatur 36,6 °C. <b>Regelgröße \(x\):</b> Bluttemperatur (im Zwischenhirn). <b>Regeldifferenz</b> \(e = w - x\).</li>
+    <li><b>Regler:</b> Zwischenhirn (Hypothalamus), vergleicht und schickt Nervenimpulse. <b>Stellgröße \(y\):</b> Nervenimpulse / Anreiz zum Zittern (Wärmebildung). <b>Stellglied:</b> Muskeln (Zittern), auch Hautgefäße.</li>
+    <li><b>Regelstrecke:</b> Körper (Blut). <b>Störgrößen \(z\):</b> Windgeschwindigkeit, Außentemperatur, Bewegung. <b>Messglied:</b> temperaturempfindliche Nervenzellen im Zwischenhirn.</li>
+    <li><b>Störgrößenaufschaltung</b> (strichliert): Die Thermorezeptoren der Haut spüren Wind und Kälte direkt. Darum zittert man bei Wind stärker, schon bevor die Bluttemperatur sinkt – genau das deutet die Angabe an.</li>
+  </ul>
+  <div class="erg">Es ist eine <b>Regelung</b>: Die Bluttemperatur wird fortlaufend gemessen, mit 36,6 °C verglichen, und das Zittern wird so angepasst, dass die Abweichung kleiner wird – die Regelgröße wirkt über Messglied → Regler → Muskeln auf sich selbst zurück (geschlossener Wirkungsablauf, negative Rückkopplung). Die Störgrößenaufschaltung allein wäre keine Regelung; entscheidend ist die Rückführung der Bluttemperatur.</div>
+</article>
+
+<article id="tA2">
+  <h2>Test A – Aufgabe 2 <span class="tag">Test 2025 · Lagerfeuer (2 P)</span></h2>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>Negative Rückkopplung:</b> Der Ausgang wird so zurückgeführt, dass er Änderungen reduziert (stabilisierend, jede Regelung). <b>Positive Rückkopplung:</b> Der Ausgang wirkt verstärkend auf sich selbst (aufschaukelnd, z. B. Zinseszins, Lawine). Entscheidend ist immer: <i>Welche Größe wirkt auf sich selbst zurück?</i></p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Die Größe benennen, um die es geht (z. B. Temperatur, Lautstärke, Wasserstand).</li>
+<li>Die Wirkungskette Schritt für Schritt verfolgen: „Wenn diese Größe steigt, dann …, dann …“.</li>
+<li>Prüfen, ob die Kette <b>wieder bei derselben Größe ankommt</b>. Nur dann liegt eine Rückkopplung vor; sonst ist es eine bloße Wirkungskette.</li>
+<li>Richtung bestimmen: Führt der Anstieg am Ende zu einem <i>weiteren</i> Anstieg → positiv (verstärkend). Bremst er sich selbst → negativ (abschwächend).</li>
+<li>Für die „andere Rückkopplungsart“ ein Beispiel mit umgekehrter Richtung nennen und ebenso kurz begründen.</li></ol></div><div class="lsg-h">Lösung</div><p>Je heißer das Feuer brennt, desto stärker werden die umliegenden Holzscheite erhitzt und getrocknet, desto mehr brennbare Gase geben sie ab und desto leichter entzünden sie sich → das Feuer brennt noch heißer. Die <b>Temperatur (Brennstärke) des Feuers wirkt verstärkend auf sich selbst</b> zurück: <b>positive Rückkopplung</b> (Mitkopplung) – so „schaukelt“ sich ein Feuer beim Anzünden auf.</p>
+  <p><b>Andere Rückkopplungsart – negative Rückkopplung:</b> z. B. Schwitzen: Körpertemperatur ↑ → Schwitzen → Verdunstungskälte → Körpertemperatur ↓. (Auch beim Feuer: je stärker es brennt, desto schneller ist das Holz verbraucht → das Feuer wird schwächer.)</p>
+</article>
+
+<article id="tA3">
+  <h2>Test A – Aufgabe 3 <span class="tag">Test 2025 · Fußball (1 P)</span></h2>
+  <div class="ang">\(m = 430\ \mathrm g\), \(J = 3{,}5\cdot10^{-3}\ \mathrm{kg\,m^2}\). Kraft ↔ Beschleunigung und Drehmoment ↔ Drehzahl, jeweils inkl. Parameter.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>Analogie Translation ↔ Rotation:</b> Kraft \(F\) ↔ Drehmoment \(M\), Masse \(m\) ↔ Trägheitsmoment \(J\), Beschleunigung \(a\) ↔ Winkelbeschleunigung \(\alpha\), Geschwindigkeit \(v\) ↔ Winkelgeschwindigkeit \(\omega\). Grundgesetze: \(F = m a\), \(M = J\alpha\). Weiters \(\alpha = \dot\omega\) und \(\omega = 2\pi n\) (Drehzahl \(n\) in Umdrehungen pro Sekunde).<br><b>P oder I?</b> Ist der Ausgang selbst proportional zum Eingang → P. Ist seine <i>Änderungsrate</i> proportional zum Eingang → I.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Translation: \(F = m a \Rightarrow a = \frac1m F\) → P-Glied, \(K_P = \frac1m\). Masse in kg umrechnen (430 g = 0,43 kg).</li>
+<li>Rotation: \(M = J\alpha\), \(\alpha = \dot\omega\), \(\omega = 2\pi n\) → \(\dot n = \frac{1}{2\pi J}M\) → I-Glied.</li>
+<li>Zahlen einsetzen, Einheiten angeben.</li>
+<li>Beide Blockschaltbilder mit Symbol (Sprung bzw. Rampe), Ein-/Ausgangsgröße und Parameter zeichnen.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
+  <ul>
+    <li>\(F = m\,a \Rightarrow a = \frac1m\,F\): <b>P-Glied</b> mit \(K_P = \frac1m = \frac{1}{0{,}43\ \mathrm{kg}} \approx 2{,}33\ \frac{1}{\mathrm{kg}}\).</li>
+    <li>\(M = J\,\alpha \Rightarrow \omega = \frac1J\int M\,dt\), Drehzahl \(n = \frac{\omega}{2\pi}\): <b>I-Glied</b> mit \(K_I = \frac{1}{2\pi J} = \frac{1}{2\pi\cdot 3{,}5\cdot 10^{-3}} \approx 45{,}5\ \frac{1}{\mathrm{kg\,m^2}}\) (für die Winkelgeschwindigkeit \(\omega\): \(K_I = \frac1J \approx 286\ \frac{1}{\mathrm{kg\,m^2}}\)).</li>
+  </ul>
+  <div class="blkrow" id="bA3"></div>
+</article>
+
+<article id="tA4">
+  <h2>Test A – Aufgabe 4 <span class="tag">Test 2025 · PT1 erkennen (2 P)</span></h2>
+  <div class="ang">Eingang (punktiert): 2 ab 2 s, 1 ab 7 s, 4 ab 13 s. Ausgang (durchgezogen): 3, 1,5 und 6 – jeweils verzögert, ohne Überschwingen.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Ein PT1-Glied erkennt man an: verzögerter Anstieg mit „Knick“ am Sprung (Anfangssteigung ≠ 0), kein Überschwingen, nähert sich einem Endwert. \(K_P = \frac{\text{Endwert Ausgang}}{\text{Eingangswert}}\). \(T\) = Zeit bis 63 % des Sprungs bzw. bis die Anfangstangente den Endwert erreicht. Halbiert man \(T\), läuft alles doppelt so schnell; halbiert man \(K_P\), halbieren sich die Endwerte.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>Typ erkennen</b> mit der Checkliste: Ausgang springt sofort mit → P-Glied. Ausgang wird zur Rampe (Steigung hängt vom Eingang ab) → I-Glied. Ausgang folgt verzögert mit „Knick“ (Anfangssteigung ≠ 0), ohne Überschwingen → PT1. S-Form (Anfangssteigung 0) oder Überschwingen → PT2. Form unverändert, nur später → Totzeitglied.</li><li><b>\(K_P\) bestimmen:</b> bei jeder Stufe Ausgang ÷ Eingang rechnen (3 ÷ 2, 1,5 ÷ 1, 6 ÷ 4) – alle müssen gleich sein.</li>
+<li><b>\(T\) bestimmen:</b> Beim ersten Sprung (2 s) Tangente anlegen oder 63 % von 3 (≈ 1,9) suchen → bei 2,5 s → \(T = 0{,}5\) s.</li>
+<li><b>Halbe Parameter:</b> neue Endwerte = halb so hoch, neue Zeitkonstante 0,25 s → gleiche Sprungzeitpunkte, steilerer Anstieg.</li>
+<li><b>Sprungantwort:</b> Eingang \(\sigma(t)\) (Höhe 1 ab \(t = 0\)) → Endwert \(K_P = 1{,}5\), Tangente erreicht 1,5 bei 0,5 s.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
+  <ul>
+    <li><b>Blockschaltbild:</b> PT1-Glied (Anfangssteigung ≠ 0, kein Überschwingen). \(K_P = \frac{x_a}{x_e} = \frac32 = \frac{1{,}5}{1} = \frac64 = 1{,}5\). \(T = 0{,}5\ \mathrm s\): 0,5 s nach dem Sprung (bei 2,5 s) sind ca. 63 % erreicht, bzw. die Tangente in 2 s erreicht den Endwert 3 bei 2,5 s.</li>
+    <li><b>Alle Parameter halb so groß:</b> \(K_P = 0{,}75\), \(T = 0{,}25\ \mathrm s\) → halbe Endwerte (1,5 / 0,75 / 3), doppelt so schnell (grün).</li>
+    <li><b>Sprungantwort:</b> \(h(t) = 1{,}5\,(1 - e^{-t/0{,}5\,\mathrm s})\): startet bei \(t = 0\) mit Steigung 3, erreicht nach 0,5 s ≈ 0,95 und nähert sich 1,5.</li>
+  </ul>
+  <div class="blkrow" id="bA4"></div>
+  <div class="plotbox" id="pA4"></div>
+  <div class="plotbox" id="pA4b" style="max-width:520px"></div>
+</article>
+
+<article id="tB1">
+  <h2>Test B (12.12.2025) – Aufgabe 1 <span class="tag">Test 2025 · Pinguinbecken (3 P)</span></h2>
+  <div class="ang">Pinguinbecken muss gekühlt werden; vor allem die Sonneneinstrahlung beeinflusst die Wassertemperatur; Temperatursensoren messen, Kühlgeräte kühlen stärker oder schwächer.</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Eine <b>Regelung</b> misst die Regelgröße fortlaufend, vergleicht sie mit dem Sollwert und passt die Stellgröße an, um die Abweichung zu verkleinern (DIN IEC 60050-351). Kennzeichen ist der <b>geschlossene Wirkungsablauf</b> = negative Rückkopplung. Eine <b>Steuerung</b> hat keine Rückführung von \(x\) und reagiert daher nicht auf Störungen. Eine <b>Störgrößenaufschaltung</b> misst eine Störung direkt und lässt den Regler schon reagieren, bevor sich \(x\) ändert – sie ist eine Ergänzung, aber für sich allein keine Regelung.</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li><b>Regelgröße \(x\) finden:</b> Frage dich „Was soll konstant gehalten werden und wird <i>gemessen</i>?“ – das ist der Istwert.</li>
+<li><b>Führungsgröße \(w\):</b> der gewünschte Wert dieser Größe (Sollwert, meist eine Zahl in der Angabe).</li>
+<li><b>Messglied:</b> Womit wird \(x\) gemessen? Es sitzt in der Rückführung von \(x\) zurück zum Summenpunkt.</li>
+<li><b>Regler:</b> Wer vergleicht Soll- und Istwert und „entscheidet“? Vor ihm liegt der Summenpunkt ○ mit „−“ beim zurückgeführten \(x\); dazwischen läuft \(e = w - x\).</li>
+<li><b>Stellglied und Stellgröße \(y\):</b> Womit wird tatsächlich eingegriffen (Ventil, Heizstab, Kühlgerät, Muskel …)? Das Signal vom Regler zum Stellglied ist \(y\) (wie im Skript S. 2).</li>
+<li><b>Regelstrecke:</b> Das Ding, in dem sich \(x\) befindet und das vom Stellglied beeinflusst wird.</li>
+<li><b>Störgrößen \(z\):</b> Alles, was \(x\) ungewollt verändert – Pfeil von oben in die Regelstrecke. Mehrere Störungen nennen.</li>
+<li><b>Symbole prüfen:</b> Pfeile für Größen, Kästchen für Glieder, Verzweigungspunkt ● bei \(x\), Summenpunkt ○ mit „−“.</li>
+<li><b>Begründen:</b> Die drei Schritte <i>Messen – Vergleichen – Stellen</i> und den <i>geschlossenen Wirkungsablauf</i> (x wirkt über den Kreis auf sich selbst zurück) am konkreten Beispiel ausformulieren.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
+  <div id="rkB1" style="margin:8px 0"></div>
+  <ul>
+    <li>\(w\): gewünschte Wassertemperatur (Sollwert), \(x\): tatsächliche Wassertemperatur, \(e = w - x\).</li>
+    <li>Regler: Steuerelektronik (vergleicht Soll- und Istwert), \(y\): Kühlleistung (Ansteuerung der Kühlgeräte), Stellglied: Kühlgeräte.</li>
+    <li>Regelstrecke: Beckenwasser, \(z\): Sonneneinstrahlung (auch Lufttemperatur, Körperwärme der Pinguine), Messglied: Temperatursensoren.</li>
+  </ul>
+  <div class="erg">Es ist eine <b>Regelung</b>: Die Wassertemperatur wird fortlaufend gemessen, mit dem Sollwert verglichen und die Kühlleistung angepasst. Die Regelgröße beeinflusst über Sensor → Regler → Kühlgerät sich selbst (geschlossener Wirkungsablauf, negative Rückkopplung). So wird jede Störung ausgeglichen – auch stärkere Sonne, ohne dass man sie eigens messen muss.</div>
+</article>
+
+<article id="tB2">
+  <h2>Test B – Aufgabe 2 <span class="tag">Test 2025 · gleiche Anfangssteigung (1 P)</span></h2>
+  <div class="ang">PT1-Glieder: \(K_{P,1} = 7\), \(T_1 = 4\ \mathrm s\), \(K_{P,2} = 0{,}35\). Gleiche Anfangssteigung bei gleichem Eingangssprung – \(T_2 = ?\)</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Sprungantwort des PT1-Glieds: \(x_a(t) = K_P\,\hat x_e\,(1 - e^{-t/T})\). Die <b>Anfangssteigung</b> ist die Ableitung bei \(t = 0\). Geometrisch: Die Tangente in \(t = 0\) erreicht den Endwert \(K_P\hat x_e\) genau nach der Zeit \(T\) – also Steigung = Endwert / \(T\). Das ist eine der zwei Bedeutungen von \(T\) (Aufgabe 19).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Anfangssteigung des PT1: \(\frac{K_P\hat x_e}{T}\) (Ableitung der Sprungantwort bei \(t = 0\)).</li>
+<li>Für beide Glieder gleichsetzen, \(\hat x_e\) kürzt sich.</li>
+<li>Diesmal nach \(T_2\) umformen: \(T_2 = T_1\cdot\frac{K_{P,2}}{K_{P,1}}\).</li>
+<li>Einsetzen und mit der Probe kontrollieren (beide Quotienten \(K_P/T\) gleich).</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
+  <p>Anfangssteigung eines PT1-Glieds: \(\dot x_a(0) = \frac{K_P\,\hat x_e}{T}\). Gleichsetzen:
+  $$\frac{K_{P,1}}{T_1} = \frac{K_{P,2}}{T_2}\ \Rightarrow\ T_2 = T_1\cdot\frac{K_{P,2}}{K_{P,1}} = 4\ \mathrm s\cdot\frac{0{,}35}{7} = 0{,}2\ \mathrm s$$</p>
+  <div class="erg">\(T_2 = 0{,}2\ \mathrm s\). Kontrolle: \(\frac{7}{4} = 1{,}75 = \frac{0{,}35}{0{,}2}\ \frac1{\mathrm s}\).</div>
+  <div class="plotbox" id="pB2" style="max-width:640px"></div>
+</article>
+
+<article id="tB3">
+  <h2>Test B – Aufgabe 3 <span class="tag">Test 2025 · positive Rückkopplung (2 P)</span></h2>
+  
+  
+  
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p><b>Negative Rückkopplung:</b> Der Ausgang wird so zurückgeführt, dass er Änderungen reduziert (stabilisierend, jede Regelung). <b>Positive Rückkopplung:</b> Der Ausgang wirkt verstärkend auf sich selbst (aufschaukelnd, z. B. Zinseszins, Lawine). Entscheidend ist immer: <i>Welche Größe wirkt auf sich selbst zurück?</i></p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Die Größe benennen, um die es geht (z. B. Temperatur, Lautstärke, Wasserstand).</li>
+<li>Die Wirkungskette Schritt für Schritt verfolgen: „Wenn diese Größe steigt, dann …, dann …“.</li>
+<li>Prüfen, ob die Kette <b>wieder bei derselben Größe ankommt</b>. Nur dann liegt eine Rückkopplung vor; sonst ist es eine bloße Wirkungskette.</li>
+<li>Richtung bestimmen: Führt der Anstieg am Ende zu einem <i>weiteren</i> Anstieg → positiv (verstärkend). Bremst er sich selbst → negativ (abschwächend).</li>
+<li>Für die „andere Rückkopplungsart“ ein Beispiel mit umgekehrter Richtung nennen und ebenso kurz begründen.</li><li><b>Beim Auto:</b> Kette \(v\) → Luftwiderstand → Verbrauch verfolgen. Kommt sie zu \(v\) zurück? Laut Angabe nicht → keine Rückkopplung.</li></ol></div><div class="lsg-h">Lösung</div><p><b>Beispiel positive Rückkopplung:</b> Zinseszins – je größer das <b>Guthaben</b>, desto mehr Zinsen bekommt man, desto größer wird das Guthaben. Das Guthaben wirkt verstärkend auf sich selbst zurück (wächst immer schneller). Ebenso: Schneeball/Lawine, Börsenpanik, Eis-Albedo-Effekt.</p>
+  <p><b>Auto Graz – Linz:</b> \(v\) ↑ → Luftwiderstand ↑ → Treibstoffverbrauch ↑. Das ist nur eine <b>Wirkungskette</b>; der Treibstoffverbrauch wirkt nicht auf die Geschwindigkeit zurück, keine Größe beeinflusst sich selbst → <b>keine Rückkopplung</b>.</p>
+  <div class="hint">Feinheit, falls nachgefragt: Würde man betrachten, dass der größere Luftwiderstand das Auto bremst (\(v\) ↑ → Widerstand ↑ → \(v\) ↓), wäre \(v\) negativ auf sich selbst rückgekoppelt – das steht aber nicht in der Angabe.</div>
+</article>
+
+<article id="tB4">
+  <h2>Test B – Aufgabe 4 <span class="tag">Test 2025 · I-Glied, \(K_I = 0{,}25\ \frac1{\mathrm s}\) (2 P)</span></h2>
+  <div class="ang">Ausgang (schwarz): 0 bis 2 s, steigt bis 6 s auf 2, waagrecht bis 8 s, fällt dann mit Steigung −1 (bei 10 s durch 0, bei 11 s bei −1).</div>
+  <div class="how"><div class="how-h">Hintergrundwissen</div><p>Beim I-Glied ist die <b>Steigung</b> des Ausgangs \(K_I\cdot x_e\). Rückwärts gilt also \(x_e = \frac{\text{Steigung}}{K_I}\). Knickstellen im Ausgang = Sprungstellen im Eingang. Ein Totzeitglied verschiebt das <b>Eingangssignal</b> um \(T_t\).</p><div class="how-h">Vorgehen Schritt für Schritt</div><ol><li>Ausgang in Abschnitte mit konstanter Steigung zerlegen (Knicke bei 2, 6, 8 s).</li>
+<li>In jedem Abschnitt die Steigung mit einem Steigungsdreieck ablesen: \(\frac{\Delta x_a}{\Delta t}\) (z. B. 2 bis 6 s: \(\frac{2}{4} = 0{,}5\)).</li>
+<li>Durch \(K_I = 0{,}25\) dividieren → Eingangswert des Abschnitts; als Treppenfunktion zeichnen.</li>
+<li><b>\(K_I\) kleiner:</b> alle Steigungen werden im selben Verhältnis kleiner, Knicke bleiben an denselben Stellen.</li>
+<li><b>Totzeitglied:</b> das eben gefundene Eingangssignal (Rechtecke!) um 3 s nach rechts verschieben.</li></ol></div><div class="lsg-h">Lösung</div>
+  
+  
+  <ul>
+    <li><b>Eingangssignal</b> = Steigung ÷ \(K_I\): 2–6 s: \(\frac{0{,}5}{0{,}25} = 2\); 6–8 s: 0; 8–11 s: \(\frac{-1}{0{,}25} = -4\) (blau).</li>
+    <li><b>\(K_I\) kleiner</b> (hier z. B. halbiert, \(K_I = 0{,}125\ \frac1{\mathrm s}\)): gleiche Knickstellen, aber alle Steigungen kleiner → bis 6 s nur auf 1, ab 8 s flacher fallend auf −0,5 bei 11 s (rot).</li>
+    <li><b>Totzeitglied mit \(T_t = 3\ \mathrm s\)</b>: gibt das <i>Eingangssignal</i> unverändert 3 s später aus: 0 bis 5 s, 2 von 5–9 s, 0 von 9–11 s (danach −4 ab 11 s) (grün).</li>
+  </ul>
+  <div class="hint">Achtung: Das um 3 s verschobene <i>Ausgangssignal</i> (Rampe ab 5 s) wäre die Antwort eines I-Glieds in Reihe mit einem Totzeitglied – ein reines Totzeitglied liefert eine verschobene Kopie von \(x_e\), also Rechtecke.</div>
+  <div class="plotbox" id="pB4"></div>
 </article>
 
 <a class="top-btn" href="#top">↑ nach oben</a>
