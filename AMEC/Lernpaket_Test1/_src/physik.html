@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMEC Physik-Grundlagen</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/*SHARED_CSS*/
+/*PAGE_CSS*/
+.viz { background: var(--panel2); border-radius: 12px; padding: 6px; margin-bottom: 10px; }
+.viz svg { width: 100%; height: auto; display: block; }
+.viz .ln { stroke: var(--ink); stroke-width: 2; fill: none; }
+.viz .wall { fill: var(--line); }
+.viz .water { fill: var(--c1); opacity: .55; }
+.viz .mass { fill: var(--c4); opacity: .85; }
+.viz .hot { fill: var(--c2); }
+.viz .tx { fill: var(--ink); font-size: 13px; }
+.viz .txs { fill: var(--muted); font-size: 11.5px; }
+.map { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.map div { background: var(--panel2); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; }
+.map div b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-bottom: 2px; }
+.deriv { background: var(--panel2); border-radius: 10px; padding: 8px 14px; margin: 10px 0; font-size: 14.5px; }
+.deriv ol { margin: 4px 0; padding-left: 20px; } .deriv li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>AMEC · Physik-Grundlagen</h1><span class="sub">Physikalisches Hintergrundwissen – direkt als Grundglieder übersetzt</span>
+  <span class="sp"></span>
+  <select id="jump" aria-label="Kapitel wählen"></select>
+  <button id="theme" title="Hell/Dunkel">◐</button>
+</header>
+<div class="layout">
+<nav class="side" id="nav"></nav>
+<main>
+
+<!-- ===== 1 Speicher & Fluss ===== -->
+<section id="idee" data-grp="Die große Idee">
+  <h2>Speicher, Fluss und Widerstand</h2>
+  <div class="kicker">Warum fast jedes physikalische System ein I-, PT1- oder PT2-Glied ist</div>
+  <p>Fast alle Strecken in den Aufgaben funktionieren nach demselben Muster: Es gibt einen <b>Speicher</b> (Wasser im Behälter, Wärme im Körper, Ladung im Kondensator, Bewegungsenergie einer Masse), in den etwas <b>hineinfließt</b>. Der Füllstand des Speichers ist die Ausgangsgröße.</p>
+  <ul class="eff">
+    <li><b>Nur Zufluss, kein Verlust</b> → der Füllstand wächst, solange etwas zufließt: <b>I-Glied</b>, \(K_I = \frac{1}{\text{Speichergröße}}\).</li>
+    <li><b>Zufluss und ein Verlust, der proportional zum Füllstand ist</b> → der Füllstand pendelt sich ein, wenn Verlust = Zufluss: <b>PT1-Glied</b> (I-Glied mit P-Glied in der Rückführung).</li>
+    <li><b>Zwei Speicher hintereinander</b> (oder Masse + Feder) → <b>PT2-Glied</b>.</li>
+    <li><b>Reiner Transport</b> ohne Speicherung → <b>Totzeitglied</b>. <b>Sofortige Kopplung</b> ohne Speicher → <b>P-Glied</b>.</li>
+  </ul>
+  <div id="ideeBlk" style="max-width:680px;margin:8px 0"></div>
+  <div class="lab">
+    <div class="controls" id="idC"></div>
+    <div><div id="idP"></div><div class="info" id="idI"></div></div>
+  </div>
+  <div class="merk"><b>Zeitkonstante = Speichergröße × Widerstand</b> (Widerstand = 1 / Leitwert des Verlusts) und <b>\(K_P\) = Widerstand</b>. Großer Speicher oder schwer abfließender Verlust → langsam. Das gilt für Behälter (\(T = A/K_L\)), Wärme (\(T = mc/(kA)\)), RC-Glied (\(T = RC\)), Masse mit Reibung (\(T = m/b\)) und Schwungrad (\(T = J/k\)).</div>
+</section>
+
+<!-- ===== 2 Ableitung/Integral ===== -->
+<section id="mathe" data-grp="Mathe-Werkzeug">
+  <h2>Ableitung und Integral: a, v, s</h2>
+  <div class="kicker">Steigung ↔ Änderungsrate · Fläche ↔ Aufsummieren · Grundlage für I- und D-Glied</div>
+  <p>Die Geschwindigkeit ist die <b>Änderungsrate</b> des Weges, die Beschleunigung die Änderungsrate der Geschwindigkeit: \(v = \dot s\), \(a = \dot v\). Umgekehrt <b>summiert</b> das Integral auf: \(v(t) = v(0) + \int_0^t a\,d\tilde t\). Das ist genau ein I-Glied mit \(K_I = 1\). Die Richtung von unten nach oben (Ableiten) ist ein D-Glied.</p>
+  <div class="lab">
+    <div class="controls" id="maC"></div>
+    <div><div id="maPa"></div><div id="maPv" style="margin-top:6px"></div><div id="maPs" style="margin-top:6px"></div></div>
+  </div>
+  <ul class="eff">
+    <li>Konstantes \(a\) → \(v\) ist eine Gerade mit Steigung \(a\) → \(s\) ist eine Parabel.</li>
+    <li>\(a = 0\) → \(v\) bleibt stehen (das I-Glied „merkt“ sich den Wert), \(s\) wächst linear weiter.</li>
+    <li>Negatives \(a\) (Bremsen) → \(v\) fällt; \(s\) wächst weiter, solange \(v &gt; 0\).</li>
+    <li>Fläche unter der a-Kurve = Geschwindigkeitsänderung; Fläche unter der v-Kurve = zurückgelegter Weg.</li>
+  </ul>
+</section>
+
+<!-- ===== 3 e-Funktion ===== -->
+<section id="efkt" data-grp="Mathe-Werkzeug">
+  <h2>e-Funktion und Zeitkonstante</h2>
+  <div class="kicker">Die Mathematik hinter PT1: \(1 - e^{-t/T}\) und \(e^{-t/T}\)</div>
+  <div class="lab">
+    <div class="controls" id="efC"></div>
+    <div><div id="efP"></div><div class="info" id="efI"></div></div>
+  </div>
+  <table class="t" style="max-width:560px"><tr><th>Zeit</th><th>erreicht (Aufladen)</th><th>übrig (Entladen)</th></tr>
+    <tr><td>\(0{,}69\,T = T\ln 2\)</td><td>50 %</td><td>50 % (Halbwertszeit)</td></tr>
+    <tr><td>\(1\,T\)</td><td>63 %</td><td>37 %</td></tr><tr><td>\(2\,T\)</td><td>86 %</td><td>14 %</td></tr>
+    <tr><td>\(3\,T\)</td><td>95 %</td><td>5 %</td></tr><tr><td>\(5\,T\)</td><td>99,3 %</td><td>0,7 %</td></tr></table>
+  <div class="merk">Die Steigung einer e-Kurve ist immer proportional zum <b>verbleibenden Abstand</b> zur Asymptote: \(\dot x = \frac{1}{T}(x_\text{end} - x)\). Darum ist die Kurve am Anfang am steilsten und die Tangente in jedem Punkt erreicht die Asymptote nach genau \(T\). Aus zwei Messpunkten: \(T = \dfrac{\Delta t}{\ln\frac{\text{Abstand vorher}}{\text{Abstand nachher}}}\).</div>
+</section>
+
+<!-- ===== 4 Translation ===== -->
+<section id="trans" data-grp="Mechanik">
+  <h2>Masse mit Reibung (Translation)</h2>
+  <div class="kicker">Newton \(F = m\cdot a\) · Test A 2025 Aufgabe 3 · Fahrzeug, Schlitten, Einkaufswagen</div>
+  <div class="viz" id="trV"></div>
+  <div class="lab">
+    <div class="controls" id="trC"></div>
+    <div><div id="trP"></div><div class="info" id="trI"></div></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>Kräftebilanz: Antriebskraft minus Reibkraft beschleunigt die Masse: \(m\,\dot v = F - b\,v\) (Reibkraft proportional zur Geschwindigkeit, Faktor \(b\) in \(\frac{\mathrm{N\,s}}{\mathrm m}\)).</li>
+    <li>Ohne Reibung (\(b = 0\)): \(\dot v = \frac1m F\) → <b>I-Glied</b> mit \(K_I = \frac1m\). Und \(a = \frac1m F\) ist ein <b>P-Glied</b>.</li>
+    <li>Mit Reibung durch \(b\) dividieren: \(\frac mb\,\dot v + v = \frac1b\,F\) → <b>PT1</b> mit \(T = \frac mb\) und \(K_P = \frac1b\).</li>
+    <li>Endgeschwindigkeit, wenn Reibkraft = Antriebskraft: \(v_\infty = \frac Fb\). Die Anfangsbeschleunigung \(\frac Fm\) hängt nicht von der Reibung ab (am Anfang ist \(v = 0\), also keine Reibkraft).</li>
+  </ol></div>
+  <div class="tip">Luftwiderstand ist eigentlich proportional zu \(v^2\) (nichtlinear). Im Unterricht nimmt man vereinfacht „proportional zu \(v\)“ an – dann ist das Auto ein PT1-Glied (Gaspedal → Geschwindigkeit).</div>
+</section>
+
+<!-- ===== 5 Rotation ===== -->
+<section id="rot" data-grp="Mechanik">
+  <h2>Drehbewegung: Trägheitsmoment und Drehzahl</h2>
+  <div class="kicker">\(M = J\cdot\alpha\) · \(\omega = 2\pi n\) · Aufgabe 36 · Fußball, Schwungrad, Motor</div>
+  <div class="viz" id="roV"></div>
+  <div class="lab">
+    <div class="controls" id="roC"></div>
+    <div><div id="roP"></div><div class="info" id="roI"></div></div>
+  </div>
+  <div class="map">
+    <div><b>Translation</b>Kraft \(F\) · Masse \(m\) · Beschleunigung \(a\) · Geschwindigkeit \(v\) · \(F = ma\)</div>
+    <div><b>Rotation</b>Drehmoment \(M\) · Trägheitsmoment \(J\) · Winkelbeschleunigung \(\alpha\) · Winkelgeschw. \(\omega\) · \(M = J\alpha\)</div>
+    <div><b>Drehzahl</b>\(n = \frac{\omega}{2\pi}\) in \(\frac1{\mathrm s}\) (× 60 = U/min)</div>
+    <div><b>Trägheitsmoment</b>Vollzylinder \(\frac12 mr^2\) · Hohlzylinder \(mr^2\) · Vollkugel \(\frac25 mr^2\) · Hohlkugel \(\frac23 mr^2\)</div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>\(\alpha = \frac1J M\) → <b>P-Glied</b> (Drehmoment → Winkelbeschleunigung), \(K_P = \frac1J\).</li>
+    <li>\(\dot\omega = \alpha = \frac1J M\) → <b>I-Glied</b> (Drehmoment → Winkelgeschwindigkeit), \(K_I = \frac1J\); für die Drehzahl \(K_I = \frac{1}{2\pi J}\).</li>
+    <li>Mit Lagerreibung \(k\,\omega\): \(J\dot\omega = M - k\omega\) → <b>PT1</b> mit \(T = \frac Jk\), \(K_P = \frac1k\).</li>
+  </ol></div>
+  <div class="tip">Ein Fußball ist näherungsweise eine Hohlkugel: \(J = \frac23\cdot 0{,}43\,\mathrm{kg}\cdot(0{,}11\,\mathrm m)^2 \approx 3{,}5\cdot10^{-3}\,\mathrm{kg\,m^2}\) – genau der Wert aus Test A.</div>
+</section>
+
+<!-- ===== 6 Feder-Masse-Dämpfer ===== -->
+<section id="feder" data-grp="Mechanik">
+  <h2>Feder-Masse-Dämpfer → PT2</h2>
+  <div class="kicker">Stoßdämpfer (Beispiel 13) · warum es Schwing-, Grenz- und Kriechfall gibt</div>
+  <div class="lab" style="grid-template-columns: 200px minmax(0,1fr) 272px">
+    <div class="viz" id="feV" style="margin:0"></div>
+    <div><div id="feP"></div><div class="info" id="feI"></div></div>
+    <div class="controls" id="feC"></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>Kräfte auf die Masse: äußere Kraft \(F\), Federkraft \(-c\,x\) (Federkonstante \(c\) in N/m), Dämpferkraft \(-b\,\dot x\). Newton: \(m\ddot x = F - b\dot x - c x\).</li>
+    <li>Umstellen und durch \(c\) dividieren: \(\frac mc\,\ddot x + \frac bc\,\dot x + x = \frac1c F\).</li>
+    <li>Vergleich mit \(T^2\ddot x_a + 2dT\dot x_a + x_a = K_P x_e\): \(T = \sqrt{m/c}\), \(d = \dfrac{b}{2\sqrt{mc}}\), \(K_P = \frac1c\).</li>
+    <li>Zwei Speicher: Bewegungsenergie (Masse) und Federenergie. Energie kann hin- und herpendeln → Schwingung, solange der Dämpfer sie nicht schnell genug „verbraucht“ (\(d &lt; 1\)).</li>
+  </ol></div>
+  <div class="tip">Kaputter Stoßdämpfer = kleines \(b\) = kleines \(d\): das Auto schaukelt nach einem Schlagloch lange nach. Ein zu harter Dämpfer (großes \(d\)) federt gar nicht mehr richtig (Kriechfall).</div>
+</section>
+
+<!-- ===== 7 Hydraulik ===== -->
+<section id="wasser" data-grp="Hydraulik &amp; Wärme">
+  <h2>Behälter: Zufluss, Abfluss, Kaskade</h2>
+  <div class="kicker">Aufgabe 13, 14, 34, 35 · Volumenstrom \(\dot V\) · \(V = A\cdot h\)</div>
+  <div class="viz" id="waV"></div>
+  <div class="lab">
+    <div class="controls" id="waC"></div>
+    <div><div id="waP"></div><div class="info" id="waI"></div></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>Volumenbilanz: Änderung des Volumens = Zufluss − Abfluss: \(\dot V = q_\text{zu} - q_\text{ab}\).</li>
+    <li>Mit \(V = A h\): \(A\,\dot h = q_\text{zu} - q_\text{ab}\). Ohne Abfluss: \(\dot h = \frac1A q_\text{zu}\) → <b>I-Glied</b>, \(K_I = \frac1A\) (Zylinder: \(\frac{4}{\pi D^2}\)).</li>
+    <li>Abfluss proportional zur Höhe (\(q_\text{ab} = K_L h\)): \(\frac{A}{K_L}\dot h + h = \frac{1}{K_L} q_\text{zu}\) → <b>PT1</b>, \(T = \frac{A}{K_L}\), \(K_P = \frac1{K_L}\).</li>
+    <li>Zweiter Behälter darunter, gespeist vom Abfluss des ersten → Reihenschaltung zweier PT1 → <b>PT2-ähnlich</b> (Start mit Steigung 0).</li>
+  </ol></div>
+  <div class="tip">In echt gilt für den Ausfluss Torricelli: \(q_\text{ab} = a\sqrt{2gh}\) – also nicht linear. Für kleine Änderungen um einen Arbeitspunkt nähert man das linear an (Linearisierung); deshalb klappt das PT1-Modell trotzdem gut.</div>
+</section>
+
+<!-- ===== 8 Wärme ===== -->
+<section id="waerme" data-grp="Hydraulik &amp; Wärme">
+  <h2>Wärme: Aufheizen und Abkühlen</h2>
+  <div class="kicker">\(Q = m\,c\,\Delta\vartheta\) · Wärmeverlust \(\dot Q = kA\,\Delta\vartheta\) · Aufgabe 20 · Beispiel 12, 18 · Bügeleisen</div>
+  <div class="viz" id="wmV"></div>
+  <div class="lab">
+    <div class="controls" id="wmC"></div>
+    <div><div id="wmP"></div><div class="info" id="wmI"></div></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>Energiebilanz: zugeführte Heizleistung minus Wärmeverlust erhöht die gespeicherte Wärme: \(m c\,\dot\vartheta = P - kA\,\vartheta\). Dabei ist \(\vartheta\) die Temperatur <b>über Umgebungstemperatur</b>, weil der Verlust von der Temperaturdifferenz abhängt (bei \(\vartheta = 0\) fließt nichts ab).</li>
+    <li>Perfekt isoliert (\(kA = 0\)): \(\dot\vartheta = \frac{1}{mc}P\) → <b>I-Glied</b>, \(K_I = \frac{1}{mc}\) (Beispiel 12, gut gedämmter Raum).</li>
+    <li>Mit Verlust: \(\frac{mc}{kA}\,\dot\vartheta + \vartheta = \frac{1}{kA}P\) → <b>PT1</b> mit \(T = \frac{mc}{kA}\) (Wärmekapazität × Wärmewiderstand) und \(K_P = \frac{1}{kA}\) in K/W.</li>
+    <li>Gute Isolierung = kleines \(kA\) → großes \(K_P\) (höhere Endtemperatur) <b>und</b> großes \(T\). Mehr Masse / größeres \(c\) → nur \(T\) größer (Aufgabe 20).</li>
+  </ol></div>
+  <div class="tip">Wasser hat mit \(c \approx 4190\,\frac{\mathrm J}{\mathrm{kg\,K}}\) eine sehr große spezifische Wärmekapazität – deshalb heizt sich Wasser langsam auf und eignet sich als Wärmespeicher. Wärmestrahlung (Stefan-Boltzmann \(P \sim T^4\)) ist ebenfalls ein Verlust, der mit der Temperatur steigt → negative Rückkopplung.</div>
+</section>
+
+<!-- ===== 9 Mischbecken ===== -->
+<section id="misch" data-grp="Hydraulik &amp; Wärme">
+  <h2>Mischtemperatur: Becken mit Zu- und Überlauf</h2>
+  <div class="kicker">Beispiel 16, Aufgabe 38/39 · Rührwerk, Duschwasser, Klärbecken</div>
+  <div class="lab">
+    <div class="controls" id="miC"></div>
+    <div><div id="miP"></div><div class="info" id="miI"></div></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>In der kurzen Zeit \(\Delta t\) fließt die Masse \(z\Delta t\) mit Temperatur \(T_0\) zu, dieselbe Masse mit der Beckentemperatur \(T_1\) läuft über.</li>
+    <li>Neue Mischtemperatur (gewichteter Mittelwert): \(T_1(t+\Delta t) = \frac{(m - z\Delta t)T_1 + z\Delta t\,T_0}{m}\).</li>
+    <li>Umformen, \(\Delta t \to 0\): \(\dot T_1 = \frac zm (T_0 - T_1)\) → \(\frac mz \dot T_1 + T_1 = T_0\) → <b>PT1</b> mit \(T = \frac mz\), \(K_P = 1\).</li>
+    <li>\(K_P = 1\), weil das Becken am Ende genau die Zulauftemperatur annimmt. Mehrere Becken hintereinander → PTn.</li>
+  </ol></div>
+</section>
+
+<!-- ===== 10 Elektrik ===== -->
+<section id="elektro" data-grp="Elektrik">
+  <h2>Kondensator, RC- und RLC-Glied</h2>
+  <div class="kicker">Beispiel 19 · Generator (Aufgabe 27) · \(Q = C\,U\) · \(i = \dot Q\)</div>
+  <div class="viz" id="elV"></div>
+  <div class="lab">
+    <div class="controls" id="elC"></div>
+    <div><div id="elP"></div><div class="info" id="elI"></div></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li><b>Kondensator mit Strom geladen:</b> \(Q = CU\), \(i = \dot Q\) → \(\dot u = \frac1C i\) → <b>I-Glied</b>, \(K_I = \frac1C\).</li>
+    <li><b>RC-Glied</b> (Spannung über Widerstand an Kondensator): Strom \(i = \frac{u_e - u_C}{R}\) → \(RC\,\dot u_C + u_C = u_e\) → <b>PT1</b> mit \(T = RC\), \(K_P = 1\).</li>
+    <li>Der <b>Ladestrom</b> \(i = \frac{u_e}{R}e^{-t/RC}\) springt hoch und klingt ab – das ist die Sprungantwort eines <b>DT1-Glieds</b>.</li>
+    <li><b>RLC</b> (mit Spule \(L\)): \(LC\,\ddot u_C + RC\,\dot u_C + u_C = u_e\) → <b>PT2</b> mit \(T = \sqrt{LC}\), \(d = \frac R2\sqrt{\frac CL}\).</li>
+    <li><b>Generator/Tachogenerator:</b> Induktion \(u \sim \frac{d\Phi}{dt} \sim n\) → <b>P-Glied</b>.</li>
+  </ol></div>
+</section>
+
+<!-- ===== 11 Totzeit ===== -->
+<section id="transport" data-grp="Transport">
+  <h2>Transport und Totzeit</h2>
+  <div class="kicker">Förderband (Aufgabe 32), Dusche (Beispiel 1 &amp; 15), Rohrleitungen</div>
+  <div class="lab">
+    <div class="controls" id="toC"></div>
+    <div><div id="toP"></div><div class="info" id="toI"></div></div>
+  </div>
+  <div class="deriv"><b>Von der Physik zum Grundglied</b><ol>
+    <li>Ein Material (Schüttgut, Wasser, Signal) braucht eine bestimmte Zeit, um vom Eingang zum Ausgang zu kommen. Unterwegs wird nichts gespeichert oder verändert.</li>
+    <li>Bei konstanter Geschwindigkeit: \(T_t = \frac Lv\).</li>
+    <li>In einem Rohr: Fließgeschwindigkeit \(v = \frac{\dot V}{A}\) mit \(A = \frac{\pi d^2}{4}\) → \(T_t = \frac{L\,A}{\dot V}\) = Rohrvolumen / Volumenstrom.</li>
+    <li>Totzeit macht Regelung schwierig: Der Regler sieht die Wirkung seines Eingriffs erst nach \(T_t\) (man dreht unter der Dusche zu weit).</li>
+  </ol></div>
+</section>
+
+<!-- ===== 12 Quiz ===== -->
+<section id="quiz" data-grp="Training">
+  <h2>Quiz: Welches Grundglied steckt dahinter?</h2>
+  <div class="kicker">Physikalische Situation → Grundglied und Parameter</div>
+  <div class="quizcard" id="pqCard"></div>
+  <div class="small" id="pqScore"></div>
+</section>
+
+<!-- ===== 13 Übersicht ===== -->
+<section id="tabelle" data-grp="Training">
+  <h2>Übersicht: Analogien zwischen den Gebieten</h2>
+  <div class="kicker">Zum Wiederholen</div>
+  <div style="overflow-x:auto"><table class="t">
+    <tr><th>Gebiet</th><th>Eingang (Fluss)</th><th>Speicher</th><th>Ausgang (Füllstand)</th><th>Verlust</th><th>I-Glied \(K_I\)</th><th>PT1: \(T\), \(K_P\)</th></tr>
+    <tr><td>Wasser</td><td>Zufluss \(q\) in m³/s</td><td>Grundfläche \(A\)</td><td>Höhe \(h\)</td><td>\(K_L h\)</td><td>\(\frac1A\)</td><td>\(\frac{A}{K_L}\), \(\frac1{K_L}\)</td></tr>
+    <tr><td>Wärme</td><td>Heizleistung \(P\) in W</td><td>Wärmekapazität \(mc\)</td><td>Temperatur \(\vartheta\) über Umgebung</td><td>\(kA\,\vartheta\)</td><td>\(\frac1{mc}\)</td><td>\(\frac{mc}{kA}\), \(\frac1{kA}\)</td></tr>
+    <tr><td>Elektrik</td><td>Strom \(i\) in A</td><td>Kapazität \(C\)</td><td>Spannung \(u\)</td><td>\(\frac uR\)</td><td>\(\frac1C\)</td><td>\(RC\), \(R\) bzw. 1 (RC-Glied)</td></tr>
+    <tr><td>Translation</td><td>Kraft \(F\) in N</td><td>Masse \(m\)</td><td>Geschwindigkeit \(v\)</td><td>\(b\,v\)</td><td>\(\frac1m\)</td><td>\(\frac mb\), \(\frac1b\)</td></tr>
+    <tr><td>Rotation</td><td>Drehmoment \(M\) in Nm</td><td>Trägheitsmoment \(J\)</td><td>Winkelgeschw. \(\omega\)</td><td>\(k\,\omega\)</td><td>\(\frac1J\) (für \(n\): \(\frac1{2\pi J}\))</td><td>\(\frac Jk\), \(\frac1k\)</td></tr>
+    <tr><td>Mischbecken</td><td>Zulauftemp. \(T_0\)</td><td>Beckenmasse \(m\)</td><td>Beckentemp. \(T_1\)</td><td>Überlauf \(z\)</td><td>–</td><td>\(\frac mz\), 1</td></tr>
+  </table></div>
+  <div class="merk">PT2 entsteht aus zwei Speichern: Masse + Feder (\(T = \sqrt{m/c}\)), Spule + Kondensator (\(T = \sqrt{LC}\)), zwei Behälter oder zwei Becken hintereinander. Schwingen kann es nur, wenn die Energie zwischen zwei verschiedenartigen Speichern hin- und herpendeln kann (Masse ↔ Feder, Spule ↔ Kondensator).</div>
+</section>
+
+</main>
+</div>
+<script>
+/*SHARED_JS*/
+</script>
+<script>
+/*UI_JS*/
+/*PAGE_JS*/
+</script>
+</body>
+</html>
