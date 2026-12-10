@@ -370,6 +370,23 @@ table.t th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em
   </ul>
 </section>
 
+<!-- ============ 12b Reihe beliebig ============ -->
+<section id="reihe2" data-grp="Verknüpfungen">
+  <h2>Reihenschaltung beliebiger Glieder</h2>
+  <div class="kicker">Skript 2.8 · \(x_e \to\) Glied 1 \(\to x_{a,1} = x_{e,2} \to\) Glied 2 \(\to x_a\) · alle Kombinationen ausprobieren</div>
+  <div class="lab">
+    <div class="controls" id="rbC"></div>
+    <div><div id="rbBlk" style="text-align:center"></div><div id="rbP"></div><div class="info" id="rbI"></div></div>
+  </div>
+  <ul class="eff">
+    <li><b>Bauplan:</b> Der Ausgang von Glied 1 ist der Eingang von Glied 2. Man zeichnet also zuerst \(x_{a,1}\) (Sprungantwort von Glied 1) und überlegt dann, wie Glied 2 auf <i>dieses</i> Signal reagiert.</li>
+    <li><b>Mit Totzeit:</b> Die Sprungantwort des anderen Glieds wird einfach um \(T_t\) nach rechts verschoben (z. B. Tt + PT1 = verschobene PT1-Kurve).</li>
+    <li><b>Mit P-Glied:</b> Die Sprungantwort des anderen Glieds wird mit \(K_P\) gestreckt.</li>
+    <li><b>Reihenfolge egal:</b> Bei linearen Gliedern ist das Endergebnis gleich, egal welches Glied zuerst kommt – nur das Zwischensignal \(x_{a,1}\) ändert sich (probiere „Reihenfolge tauschen“).</li>
+    <li><b>Endwert</b> (falls vorhanden) = Produkt der Verstärkungen. D-Anteil macht den Endwert 0, I-Anteil lässt ihn unbegrenzt wachsen – außer D und I heben sich auf (DT1 + I = PT1!).</li>
+  </ul>
+</section>
+
 <!-- ============ 13 Labor ============ -->
 <section id="labor" data-grp="Training">
   <h2>Signal-Labor: beliebiges Eingangssignal</h2>
@@ -1292,6 +1309,76 @@ const pdesc = p => ({ P: `K_P=${fmt(p.K)}`, I: `K_I=${fmt(p.K)}`, PT1: `K_P=${fm
     } else if (n === 1) rows.push(['n = 1', 'reines PT1: Anfangssteigung ≠ 0, keine Wendetangente']);
     if (off > 0) { const cv = curves[n - 1]; let mx = 0, tm = 0; cv.forEach(([t, y]) => { if (y > mx) { mx = y; tm = t; } }); rows.push(['Ausgang steigt nach dem Abschalten noch bis', `t ≈ ${fmt(tm, 1)} s (Maximum ${fmt(mx, 2)})`]); P.dot(tm, mx, { color: 'var(--c2)' }); }
     infoRows($('#reI'), rows);
+  }
+  draw();
+})();
+
+/* ================= 12b Reihe beliebig ================= */
+(function () {
+  const c = $('#rbC');
+  const presets = {
+    ttpt1: [{ type: 'Tt', Tt: 2 }, { type: 'PT1', K: 1, T: 1 }], pt1pt1: [{ type: 'PT1', K: 1, T: 1 }, { type: 'PT1', K: 1, T: 2 }],
+    ipt1: [{ type: 'I', K: 0.5 }, { type: 'PT1', K: 1, T: 2 }], dt1i: [{ type: 'DT1', K: 1, T: 1 }, { type: 'I', K: 1 }],
+    ppt2: [{ type: 'P', K: 2 }, { type: 'PT2', K: 1, T: 0.5, d: 0.3 }], ttpt2: [{ type: 'Tt', Tt: 1.5 }, { type: 'PT2', K: 1, T: 0.6, d: 0.4 }],
+    pt1dt1: [{ type: 'PT1', K: 1, T: 1 }, { type: 'DT1', K: 1, T: 0.5 }], ii: [{ type: 'I', K: 0.5 }, { type: 'I', K: 0.5 }],
+    tttt: [{ type: 'Tt', Tt: 1 }, { type: 'Tt', Tt: 2 }]
+  };
+  const pr = mkSelect(c, 'Vorlage', [['ttpt1', 'Tt → PT1 (verschoben)'], ['pt1pt1', 'PT1 → PT1 (= PT2 Kriechfall)'], ['ipt1', 'I → PT1 (verzögerte Rampe)'], ['dt1i', 'DT1 → I (= PT1!)'], ['ppt2', 'P → PT2 (gestreckt)'], ['ttpt2', 'Tt → PT2'], ['pt1dt1', 'PT1 → DT1'], ['ii', 'I → I (Parabel)'], ['tttt', 'Tt → Tt (Totzeiten addieren)']], () => { const s = presets[pr.v]; A.set(s[0]); B.set(s[1]); draw(); });
+  const A = elementCtl(c, 'Glied 1 (zuerst)', presets.ttpt1[0], draw), B = elementCtl(c, 'Glied 2 (danach)', presets.ttpt1[1], draw);
+  const sw = mkToggle(c, 'Reihenfolge tauschen (Glied 2 zuerst)', false, draw);
+  const mid = mkToggle(c, 'Zwischensignal x<sub>a,1</sub> zeigen', true, draw);
+  const single = mkToggle(c, 'Einzel-Sprungantworten zum Vergleich', false, draw);
+  const TM = mkSlider(c, { label: 'Zeitachse bis', min: 5, max: 30, step: 1, value: 10, unit: 's' }, draw);
+  const P = new Plot($('#rbP'), { xmin: -1, xmax: 10, ymin: -0.5, ymax: 2, h: 340, ylabel: 'x_e, x_a' });
+  const interp = pts => { const t0 = pts[0][0], dt = pts[1][0] - t0, n = pts.length; return t => { if (t <= t0) return t < 0 ? 0 : pts[0][1]; const u = (t - t0) / dt, i = Math.floor(u); if (i >= n - 1) return pts[n - 1][1]; return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * (u - i); }; };
+  const gain = p => ({ P: p.K, PT1: p.K, PT2: p.K, Tt: 1, DT1: 0, I: Infinity })[p.type];
+  const lbl = p => p.type + ' (' + pdesc(p).replace(/_(\w)/g, '<sub>$1</sub>') + ')';
+  function describe(a, b) {
+    const ty = [a.type, b.type].sort().join('+'), has = t => a.type === t || b.type === t, other = t => a.type === t ? b : a;
+    if (ty === 'Tt+Tt') return `Totzeitglied mit T<sub>t</sub> = ${fmt(a.Tt + b.Tt)} s (Totzeiten addieren sich)`;
+    if (has('Tt')) return `Sprungantwort des ${other('Tt').type}-Glieds, um T<sub>t</sub> = ${fmt((a.type === 'Tt' ? a : b).Tt)} s nach rechts verschoben`;
+    if (ty === 'P+P') return `P-Glied mit K<sub>P</sub> = ${fmt(a.K * b.K)}`;
+    if (has('P')) { const o = other('P'), k = (a.type === 'P' ? a : b).K; return `Sprungantwort des ${o.type}-Glieds, mit K<sub>P</sub> = ${fmt(k)} gestreckt` + (k < 0 ? ' (und gespiegelt)' : ''); }
+    if (ty === 'PT1+PT1') { const T = Math.sqrt(a.T * b.T), d = (a.T + b.T) / (2 * T); return `PT2 im ${Math.abs(d - 1) < 1e-9 ? 'Grenzfall' : 'Kriechfall'}: K<sub>P</sub> = ${fmt(a.K * b.K)}, T = √(T<sub>1</sub>T<sub>2</sub>) = ${fmt(T)} s, d = ${fmt(d)}`; }
+    if (ty === 'I+PT1') { const i = a.type === 'I' ? a : b, q = other('I'); return `verzögerte Rampe: Steigung zuletzt K<sub>I</sub>·K<sub>P</sub> = ${fmt(i.K * q.K)}, die Asymptote ist um T = ${fmt(q.T)} s nach rechts verschoben, Start mit Steigung 0`; }
+    if (ty === 'DT1+I') { const i = a.type === 'I' ? a : b, q = other('I'); return `PT1-Glied! K<sub>P</sub> = K<sub>D</sub>·K<sub>I</sub> = ${fmt(i.K * q.K)}, T = ${fmt(q.T)} s (Ableiten und Integrieren heben sich auf)`; }
+    if (ty === 'I+I') return `Parabel: x<sub>a</sub> = ½·K<sub>I,1</sub>K<sub>I,2</sub>·t² (zweimal integriert)`;
+    if (ty === 'I+PT2') return 'verzögerte Rampe (bei d &lt; 1 mit Wellen in der Steigung)';
+    if (ty === 'DT1+DT1') return 'zweimal abgeleitet: Ausschlag nach oben, dann nach unten, Endwert 0';
+    if (has('DT1')) return `Impuls mit Endwert 0 – der D-Anteil reagiert nur auf Änderungen von x<sub>a,1</sub>; Start mit Steigung ${has('PT2') ? '0' : '≠ 0'}`;
+    if (ty === 'PT1+PT2' || ty === 'PT2+PT2') return `Verzögerung höherer Ordnung (PT${ty === 'PT1+PT2' ? 3 : 4}-artig), noch flacherer Start; Endwert ${fmt(a.K * b.K)}`;
+    return '';
+  }
+  function draw() {
+    let a = A.get(), b = B.get(); if (sw.v) [a, b] = [b, a];
+    const t1 = TM.v, N = 4000, xe = t => t < 0 ? 0 : 1;
+    const y1 = simElement(a.type, Object.assign({}, a, { x0: 0 }), xe, -0.5, t1, N);
+    const y2 = simElement(b.type, Object.assign({}, b, { x0: 0 }), interp(y1), -0.5, t1, N);
+    const curves = [y2.map(p => p[1])]; if (mid.v) curves.push(y1.map(p => p[1]));
+    const fA = stepResp(a), fB = stepResp(b);
+    if (single.v) [fA, fB].forEach(f => curves.push(sampleFn(f, 0, t1, 200).map(p => p[1])));
+    let ys = curves.flat().filter(Number.isFinite); ys.push(0, 1);
+    const lo = Math.max(Math.min(...ys), -8), hi = Math.min(Math.max(...ys), 10);
+    P.setRange(Object.assign({ xmin: -t1 / 20, xmax: t1 }, rangeY([lo, hi], 0.3))).clear();
+    P.step([[0, 1]], { color: 'var(--muted)', dash: '5 4', width: 1.6 });
+    if (single.v) { P.fn(fA, { color: 'var(--c3)', width: 1.4, dash: '2 3', n: 800 }); P.fn(fB, { color: 'var(--c5)', width: 1.4, dash: '2 3', n: 800 }); }
+    if (mid.v) P.path(y1, { color: 'var(--c2)', width: 2, dash: '6 4' });
+    P.path(y2, { color: 'var(--c1)', width: 3 });
+    const g = gain(a) * gain(b), hasI = [a.type, b.type].includes('I'), hasD = [a.type, b.type].includes('DT1');
+    let end; if (hasI && hasD) { const i = a.type === 'I' ? a : b, d = a.type === 'DT1' ? a : b; end = i.K * d.K; } else if (hasI) end = Infinity; else end = g;
+    if (Number.isFinite(end) && end !== 0) P.hline(end, { color: 'var(--c1)', width: 1, dash: '3 4' });
+    const leg = [{ label: 'x_e (Einheitssprung)', color: 'var(--muted)', dash: '5 4' }];
+    if (mid.v) leg.push({ label: 'x_a,1 nach ' + a.type, color: 'var(--c2)', dash: '6 4' });
+    leg.push({ label: 'x_a nach ' + a.type + ' → ' + b.type, color: 'var(--c1)' });
+    if (single.v) leg.push({ label: 'h allein: ' + a.type, color: 'var(--c3)', dash: '2 3' }, { label: 'h allein: ' + b.type, color: 'var(--c5)', dash: '2 3' });
+    P.legend(leg);
+    $('#rbBlk').innerHTML = blockSVG(a.type, pdesc(a), { w: 220, inL: 'x_e', outL: 'x_{a,1}' }) + blockSVG(b.type, pdesc(b), { w: 220, inL: 'x_{e,2}', outL: 'x_a' });
+    const st = (a.type === 'Tt' ? a.Tt : 0) + (b.type === 'Tt' ? b.Tt : 0), at = dt => (y2.find(p => p[0] >= st + dt) || [0, 0])[1];
+    const r = Math.abs(at(0.1)) < 1e-9 ? 0 : (at(0.02) / 0.02) / (at(0.1) / 0.1);
+    const startTxt = (st > 0 ? `nichts bis t = ${fmt(st, 1)} s (Totzeit), dann ` : '') + (Math.abs(at(0.005)) > 0.05 ? 'springt sofort' : r < 0.5 ? 'Start waagrecht (Steigung 0)' : 'Start schräg (Steigung ≠ 0)');
+    infoRows($('#rbI'), [['Glied 1 → Glied 2', lbl(a) + ' → ' + lbl(b)], ['Ergebnis', describe(a, b) || '–'],
+      ['Endwert (t → ∞)', hasI && !hasD ? 'wächst unbegrenzt (I-Anteil)' : fmt(end, 3)],
+      ['Reaktion auf den Sprung', startTxt]]);
   }
   draw();
 })();

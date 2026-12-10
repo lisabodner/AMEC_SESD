@@ -326,6 +326,23 @@ table.t th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em
   </ul>
 </section>
 
+<!-- ============ 12b Reihe beliebig ============ -->
+<section id="reihe2" data-grp="Verknüpfungen">
+  <h2>Reihenschaltung beliebiger Glieder</h2>
+  <div class="kicker">Skript 2.8 · \(x_e \to\) Glied 1 \(\to x_{a,1} = x_{e,2} \to\) Glied 2 \(\to x_a\) · alle Kombinationen ausprobieren</div>
+  <div class="lab">
+    <div class="controls" id="rbC"></div>
+    <div><div id="rbBlk" style="text-align:center"></div><div id="rbP"></div><div class="info" id="rbI"></div></div>
+  </div>
+  <ul class="eff">
+    <li><b>Bauplan:</b> Der Ausgang von Glied 1 ist der Eingang von Glied 2. Man zeichnet also zuerst \(x_{a,1}\) (Sprungantwort von Glied 1) und überlegt dann, wie Glied 2 auf <i>dieses</i> Signal reagiert.</li>
+    <li><b>Mit Totzeit:</b> Die Sprungantwort des anderen Glieds wird einfach um \(T_t\) nach rechts verschoben (z. B. Tt + PT1 = verschobene PT1-Kurve).</li>
+    <li><b>Mit P-Glied:</b> Die Sprungantwort des anderen Glieds wird mit \(K_P\) gestreckt.</li>
+    <li><b>Reihenfolge egal:</b> Bei linearen Gliedern ist das Endergebnis gleich, egal welches Glied zuerst kommt – nur das Zwischensignal \(x_{a,1}\) ändert sich (probiere „Reihenfolge tauschen“).</li>
+    <li><b>Endwert</b> (falls vorhanden) = Produkt der Verstärkungen. D-Anteil macht den Endwert 0, I-Anteil lässt ihn unbegrenzt wachsen – außer D und I heben sich auf (DT1 + I = PT1!).</li>
+  </ul>
+</section>
+
 <!-- ============ 13 Labor ============ -->
 <section id="labor" data-grp="Training">
   <h2>Signal-Labor: beliebiges Eingangssignal</h2>
